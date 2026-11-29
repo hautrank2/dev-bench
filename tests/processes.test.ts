@@ -108,6 +108,26 @@ describe("Windows process lifecycle", () => {
     expect(await portAvailable(first.port)).toBe(true);
   });
 
+  it("stops the whole tree while short-lived children exit during Stop", async () => {
+    const { project, port } = await serverProject("churn");
+    // Like a venv launcher: the server sits under a middle process, while
+    // siblings keep exiting so taskkill /T meets vanished members.
+    await writeFile(
+      path.join(project.folder, "parent.cjs"),
+      `
+      const { spawn } = require('node:child_process');
+      spawn(process.execPath, ['-e', "require('node:child_process').spawn(process.execPath, ['server.cjs'], {stdio:'inherit'}); setInterval(() => {}, 1000)"], {stdio:'inherit'});
+      setInterval(() => spawn(process.execPath, ['-e', ''], {stdio:'ignore'}), 15);
+    `,
+    );
+    await manager.run(project);
+    await until(async () => !(await portAvailable(port)));
+    const stopped = await manager.stop(project);
+    expect(stopped.status).toBe("Stopped");
+    expect(stopped.pid).toBeUndefined();
+    await until(() => portAvailable(port));
+  });
+
   it("handles missing command, moved folder, pnpm shell invocation and natural exit", async () => {
     const folder = await fixture("short-command");
     if (process.platform === "win32") {

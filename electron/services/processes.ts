@@ -18,6 +18,61 @@ type Session = {
   stopTask?: Promise<Runtime>;
 };
 
+const isAlive = (pid: number) => {
+  try {
+    process.kill(pid, 0);
+    return true;
+  } catch (error) {
+    return !!error && typeof error === "object" && "code" in error
+      ? error.code === "EPERM"
+      : false;
+  }
+};
+
+/**
+ * The root and every descendant, snapshotted before anything is killed.
+ * taskkill /T gives up on the rest of a tree when one member has already
+ * exited (exit code 255), which left venv launchers' real Python servers
+ * running; the snapshot lets Stop finish the tree itself.
+ */
+const windowsTree = async (root: number) => {
+  const output = await execute("powershell.exe", [
+    "-NoProfile",
+    "-NonInteractive",
+    "-Command",
+    'Get-CimInstance Win32_Process | ForEach-Object { "$($_.ProcessId) $($_.ParentProcessId)" }',
+  ]).catch(() => "");
+  const children = new Map<number, number[]>();
+  for (const line of output.split(/\r?\n/)) {
+    const [pid, parent] = line.trim().split(/\s+/).map(Number);
+    if (!pid || parent === undefined || Number.isNaN(parent)) continue;
+    children.set(parent, [...(children.get(parent) ?? []), pid]);
+  }
+  const tree = [root];
+  for (let index = 0; index < tree.length; index++)
+    for (const child of children.get(tree[index]) ?? [])
+      if (!tree.includes(child)) tree.push(child);
+  return tree;
+};
+
+const killWindowsTree = async (pid: number) => {
+  const tree = await windowsTree(pid);
+  const failure = await execute("taskkill.exe", [
+    "/PID",
+    String(pid),
+    "/T",
+    "/F",
+  ]).then(
+    () => undefined,
+    (error: unknown) => errorMessage(error),
+  );
+  for (const member of tree.filter(isAlive))
+    await execute("taskkill.exe", ["/PID", String(member), "/F"]).catch(
+      () => undefined,
+    );
+  return { tree, failure };
+};
+
 export class ProcessManager {
   private sessions = new Map<string, Session>();
   constructor(private changed: () => void = () => undefined) {}
@@ -150,13 +205,18 @@ export class ProcessManager {
     this.changed();
     const task = (async () => {
       try {
+        let tree: number[] = [];
+        let killFailure: string | undefined;
         if (process.platform === "win32") {
-          await execute("taskkill.exe", ["/PID", String(pid), "/T", "/F"]);
+          ({ tree, failure: killFailure } = await killWindowsTree(pid));
         } else {
           process.kill(-pid, "SIGTERM");
         }
         const deadline = Date.now() + 10000;
-        while (session.child && Date.now() < deadline) {
+        while (
+          (session.child || tree.some(isAlive)) &&
+          Date.now() < deadline
+        ) {
           if (process.platform !== "win32" && Date.now() > deadline - 8000) {
             try {
               process.kill(-pid, "SIGKILL");
@@ -172,18 +232,27 @@ export class ProcessManager {
           }
           await new Promise((resolve) => setTimeout(resolve, 50));
         }
-        if (session.child)
-          throw new Error("Process tree did not exit within 10 seconds.");
+        const survivors = tree.filter(isAlive);
+        if (session.child || survivors.length)
+          throw new Error(
+            [
+              "Process tree did not exit within 10 seconds.",
+              survivors.length && `Still running: PID ${survivors.join(", ")}`,
+              killFailure,
+            ]
+              .filter(Boolean)
+              .join("\n"),
+          );
         session.runtime = { status: "Stopped" };
         this.log(session, "system", "Process tree stopped.\n");
         return this.runtime(project.id);
       } catch (error) {
         const message = `${project.name}: Stop failed\n${errorMessage(error)}`;
-        session.runtime = {
-          ...session.runtime,
-          status: "Failed",
-          error: message,
-        };
+        // Keep the PID only while the shell itself lives; a stale PID would
+        // keep the repository "active" and hide Run.
+        session.runtime = session.child
+          ? { ...session.runtime, status: "Failed", error: message }
+          : { status: "Failed", error: message };
         this.log(session, "system", message);
         throw new Error(message);
       } finally {
