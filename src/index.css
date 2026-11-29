@@ -218,6 +218,7 @@ html[data-font-family="jetbrains-mono"] {
   --color-terminal-foreground: var(--terminal-foreground);
   --color-terminal-muted: var(--terminal-muted);
   --color-terminal-error: var(--terminal-error);
+  --color-terminal-info: var(--terminal-info);
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
   --radius-sm: calc(var(--radius) - 4px);
@@ -251,12 +252,14 @@ html[data-font-family="jetbrains-mono"] {
     --terminal-foreground: #d6e3fa;
     --terminal-muted: #8ea5c9;
     --terminal-error: #ff8aa4;
+    --terminal-info: #82b1ff;
   }
   [data-terminal-theme="paper"] {
     --terminal-background: #ffffff;
     --terminal-foreground: #333333;
     --terminal-muted: #616161;
     --terminal-error: #b51b40;
+    --terminal-info: #1558b0;
   }
   /* https://draculatheme.com palette, including its ANSI colors. */
   [data-terminal-theme="dracula"] {
@@ -264,6 +267,7 @@ html[data-font-family="jetbrains-mono"] {
     --terminal-foreground: #f8f8f2;
     --terminal-muted: #a4adcf;
     --terminal-error: #ff8080;
+    --terminal-info: #82b1ff;
     --terminal-selection: #44475a;
     --terminal-ansi-black: #21222c;
     --terminal-ansi-red: #ff5555;
@@ -287,6 +291,7 @@ html[data-font-family="jetbrains-mono"] {
     --terminal-foreground: #f5dce5;
     --terminal-muted: #bb8fa0;
     --terminal-error: #ff89a4;
+    --terminal-info: #91baff;
   }
 }
 @layer components {

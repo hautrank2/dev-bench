@@ -2,12 +2,14 @@ import { Link } from "@tanstack/react-router";
 import {
   Activity,
   ArrowLeft,
+  Code,
   Copy,
   ExternalLink,
   FolderGit2,
   GitBranch,
   GitCommitHorizontal,
   GitPullRequestArrow,
+  ListPlus,
   MoreHorizontal,
   Play,
   Plus,
@@ -42,6 +44,7 @@ import { cn } from "~/lib/utils";
 import { useLocale } from "~/providers/locale/context";
 import { REMOTE_LINKS } from "~/utils/remote";
 
+import { BulkRepositoryFormDialog } from "./_components/bulk-repository-form";
 import { CommitDialog } from "./_components/commit-dialog";
 import { GitChanges } from "./_components/git-changes";
 import { GitSyncStatus } from "./_components/git-sync";
@@ -173,6 +176,12 @@ export const Projects = (props: ProjectsProps) => {
               <Terminal />
               {t("Open Terminal")}
             </DropdownMenuItem>
+            <DropdownMenuItem
+              onSelect={() => void state.action(repo, "vscode")}
+            >
+              <Code />
+              {t("Open in VS Code")}
+            </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem
               disabled={!repo.git.root || !!repo.git.operation}
@@ -265,6 +274,14 @@ export const Projects = (props: ProjectsProps) => {
               >
                 <Plus />
                 {t("Add Repository")}
+              </Button>
+              <Button
+                variant="outline"
+                disabled={!state.activeGroup}
+                onClick={() => state.setBulkGroupId(props.projectId)}
+              >
+                <ListPlus />
+                {t("Add Multiple Repositories")}
               </Button>
               <Button
                 variant="destructive"
@@ -462,14 +479,25 @@ export const Projects = (props: ProjectsProps) => {
                     : t("No repositories here yet.")}
               </p>
               {props.projectId && !props.repositoryId && (
-                <Button
-                  className="mt-4"
-                  variant="outline"
-                  onClick={() => state.setEditor({ groupId: props.projectId })}
-                >
-                  <Plus />
-                  {t("Add Repository")}
-                </Button>
+                <div className="mt-4 flex flex-wrap justify-center gap-2">
+                  <Button
+                    variant="outline"
+                    onClick={() =>
+                      state.setEditor({ groupId: props.projectId })
+                    }
+                  >
+                    <Plus />
+                    {t("Add Repository")}
+                  </Button>
+                  <Button
+                    variant="outline"
+                    disabled={!state.activeGroup}
+                    onClick={() => state.setBulkGroupId(props.projectId)}
+                  >
+                    <ListPlus />
+                    {t("Add Multiple Repositories")}
+                  </Button>
+                </div>
               )}
             </div>
           )}
@@ -605,6 +633,17 @@ export const Projects = (props: ProjectsProps) => {
           }
           onOpenChange={(open) => {
             if (!open) state.setEditor(null);
+          }}
+        />
+      )}
+      {state.bulkGroupId && (
+        <BulkRepositoryFormDialog
+          open
+          groups={state.groups}
+          defaultGroupId={state.bulkGroupId}
+          onSubmit={state.saveMany}
+          onOpenChange={(open) => {
+            if (!open) state.setBulkGroupId(undefined);
           }}
         />
       )}

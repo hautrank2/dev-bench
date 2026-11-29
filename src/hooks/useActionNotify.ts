@@ -12,6 +12,7 @@ const LABELS: Record<Action, string> = {
   web: "Open Web",
   remote: "Open repository",
   terminal: "Open Terminal",
+  vscode: "Open in VS Code",
   copyPath: "Copy Path",
   pull: "Pull",
   push: "Push",

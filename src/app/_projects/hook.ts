@@ -3,7 +3,11 @@ import { useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { toast } from "sonner";
 
-import type { ProjectInput, ProjectView } from "@shared/contracts";
+import type {
+  ProjectInput,
+  ProjectView,
+  SaveProjects,
+} from "@shared/contracts";
 import type { ProjectGroup, SaveGroup } from "@shared/workspace";
 import { projectsApi } from "~/api/api-list/projects";
 import { useActionNotify } from "~/hooks/useActionNotify";
@@ -19,6 +23,7 @@ export const useProjects = (props: UseProjectsProps) => {
   const navigate = useNavigate();
   const [search, setSearch] = useState("");
   const [editor, setEditor] = useState<EditorState | null>(null);
+  const [bulkGroupId, setBulkGroupId] = useState<string>();
   const [groupEditor, setGroupEditor] = useState<ProjectGroup | null>(null);
   const [groupDialogOpen, setGroupDialogOpen] = useState(false);
   const [commitProject, setCommitProject] = useState<ProjectView | null>(null);
@@ -82,6 +87,11 @@ export const useProjects = (props: UseProjectsProps) => {
     toast.success(
       editor?.project ? t("Repository updated") : t("Repository added"),
     );
+    await query.refetch();
+  };
+  const saveMany = async (values: SaveProjects) => {
+    const added = await projectsApi.saveMany(values);
+    toast.success(t("Repositories added: {0}", { 0: added.length }));
     await query.refetch();
   };
   const saveGroup = async (input: SaveGroup) => {
@@ -193,5 +203,8 @@ export const useProjects = (props: UseProjectsProps) => {
     action,
     runAll,
     save,
+    bulkGroupId,
+    setBulkGroupId,
+    saveMany,
   };
 };

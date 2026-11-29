@@ -12,4 +12,4 @@ export type EditorState = {
   focusField?: "command" | "url";
 };
 export type Action =
-  "run" | "stop" | "web" | "remote" | "terminal" | "copyPath" | "pull" | "push";
+  "run" | "stop" | "web" | "remote" | "terminal" | "vscode" | "copyPath" | "pull" | "push";

@@ -11,6 +11,7 @@ import {
   Sun,
 } from "lucide-react";
 
+import { BulkRepositoryFormDialog } from "~/app/_projects/_components/bulk-repository-form";
 import { CommitDialog } from "~/app/_projects/_components/commit-dialog";
 import { GroupFormDialog } from "~/app/_projects/_components/group-form";
 import { ProjectFormDialog } from "~/app/_projects/_components/project-form";
@@ -132,6 +133,7 @@ export const AppLayout = (props: AppLayoutProps) => {
           onEditProject={state.editGroup}
           onEditRepository={state.editRepository}
           onAddRepository={state.addRepository}
+          onAddRepositories={state.addRepositories}
           onCommit={state.commitRepository}
         />
       )}
@@ -400,6 +402,17 @@ export const AppLayout = (props: AppLayoutProps) => {
             }}
           />
         )}
+      {state.bulkGroupId && (
+        <BulkRepositoryFormDialog
+          open
+          groups={state.workspace.data?.groups ?? []}
+          defaultGroupId={state.bulkGroupId}
+          onSubmit={state.saveRepositories}
+          onOpenChange={(open) => {
+            if (!open) state.closeBulkEditor();
+          }}
+        />
+      )}
       {state.committingRepository && (
         <CommitDialog
           project={state.committingRepository}

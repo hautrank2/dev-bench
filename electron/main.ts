@@ -16,6 +16,7 @@ import { z } from "zod";
 import {
   commitSchema,
   idSchema,
+  saveManySchema,
   saveSchema,
   stageSchema,
   type Result,
@@ -40,12 +41,17 @@ import {
   shellWriteSchema,
 } from "../shared/terminal";
 import { GitService } from "./services/git";
-import { detectFolderSchema } from "../shared/detect";
+import { detectFolderSchema, scanFolderSchema } from "../shared/detect";
 import { detectFolder } from "./services/detect";
+import { scanFolder } from "./services/scan";
 import { FolderMemory } from "./services/folder-memory";
 import { ProcessManager } from "./services/processes";
 import { runDirectory } from "./services/repository-directory";
-import { hydrateLoginPath, openTerminal } from "./services/system";
+import {
+  hydrateLoginPath,
+  openTerminal,
+  openVsCode,
+} from "./services/system";
 import { TerminalManager } from "./services/terminals";
 import {
   findConfigFiles,
@@ -116,6 +122,7 @@ const handle = <S extends z.ZodType, T>(
             "process:run-all",
             "groups:run",
             "projects:save",
+            "projects:save-many",
             "workspace:select",
             "workspace:create",
             "workspace:import",
@@ -135,6 +142,7 @@ const handle = <S extends z.ZodType, T>(
             "process:run-all",
             "groups:run",
             "projects:save",
+            "projects:save-many",
             "groups:save",
             "groups:move",
             "projects:move",
@@ -367,6 +375,11 @@ const registerActions = () => {
     changed();
     return project;
   });
+  handle("projects:save-many", saveManySchema, async (payload) => {
+    const projects = await store.saveMany(payload);
+    changed();
+    return projects;
+  });
   const browsed = new FolderMemory(
     path.join(app.getPath("userData"), "last-folder.json"),
   );
@@ -381,6 +394,12 @@ const registerActions = () => {
     return folder;
   });
   handle("system:detect-folder", detectFolderSchema, detectFolder);
+  handle("system:scan-folder", scanFolderSchema, (request) =>
+    scanFolder(
+      request,
+      store.list().map((repo) => repo.folder),
+    ),
+  );
   handle("process:run", idSchema, (id) => processes.run(store.get(id)));
   handle("process:stop", idSchema, (id) => processes.stop(store.get(id)));
   handle("process:run-all", z.undefined(), () =>
@@ -396,6 +415,7 @@ const registerActions = () => {
   handle("system:terminal", idSchema, (id) =>
     openTerminal(store.get(id).folder),
   );
+  handle("system:vscode", idSchema, (id) => openVsCode(store.get(id).folder));
   handle("shell:open", shellOpenSchema, ({ id, ...options }) =>
     terminals.open(store.get(id), options),
   );

@@ -1,4 +1,6 @@
-import type { ProjectView } from "@shared/contracts";
+import type { LogEntry, ProjectView } from "@shared/contracts";
+
+export type LogOutputProps = Pick<LogEntry, "stream" | "text">;
 
 export type LogsPanelProps = {
   project: ProjectView;

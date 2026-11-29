@@ -13,3 +13,20 @@ export type FolderSuggestion = {
   /** File the suggestion came from. */
   source?: string;
 };
+
+export const scanFolderSchema = detectFolderSchema.pick({ folder: true });
+export type ScanFolderRequest = z.infer<typeof scanFolderSchema>;
+/** An immediate subfolder offered when adding several repositories. */
+export type ScannedFolder = FolderSuggestion & {
+  name: string;
+  folder: string;
+  isGit: boolean;
+  /** Already saved in the active project set. */
+  added: boolean;
+};
+export type FolderScan = {
+  folder: string;
+  folders: ScannedFolder[];
+  /** Subfolders left out because the folder holds too many. */
+  omitted: number;
+};

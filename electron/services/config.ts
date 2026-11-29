@@ -9,6 +9,7 @@ import {
   projectInputSchema,
   type Project,
   type SaveProject,
+  type SaveProjects,
 } from "../../shared/contracts";
 import {
   backupSchema,
@@ -324,6 +325,30 @@ export class ConfigStore {
       projects.splice(index < 0 ? projects.length : index, 0, project);
       active.repositories = projects;
       return structuredClone(project);
+    });
+  }
+
+  saveMany({ groupId, inputs }: SaveProjects): Promise<Project[]> {
+    // One transaction: a single bad folder leaves the configuration untouched.
+    return this.transaction(async (next) => {
+      const active = next.sets.find((set) => set.id === next.activeSetId);
+      if (!active) throw new Error("Active project set is missing");
+      if (!active.projects.some((group) => group.id === groupId))
+        throw new Error("Select a valid project for this repository");
+      const added: Project[] = [];
+      for (const input of inputs) {
+        const values = projectInputSchema.parse(input);
+        await assertFolder(values.folder);
+        if (values.workingDirectory) await assertFolder(runDirectory(values));
+        added.push({
+          ...values,
+          groupId,
+          folder: path.resolve(values.folder),
+          id: randomUUID(),
+        });
+      }
+      active.repositories.push(...added);
+      return structuredClone(added);
     });
   }
 }

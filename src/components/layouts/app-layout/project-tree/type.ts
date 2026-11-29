@@ -14,11 +14,12 @@ export type ProjectTreeProps = {
   onEditProject: (groupId: string) => void;
   onEditRepository: (repositoryId: string, focusField?: FocusField) => void;
   onAddRepository: (groupId: string) => void;
+  onAddRepositories: (groupId: string) => void;
   onCommit: (repositoryId: string) => void;
 };
 export type FocusField = "command" | "url";
 export type RepositoryAction =
-  "run" | "stop" | "web" | "remote" | "terminal" | "copyPath" | "pull" | "push";
+  "run" | "stop" | "web" | "remote" | "terminal" | "vscode" | "copyPath" | "pull" | "push";
 export type UseProjectTreeProps = Pick<
   ProjectTreeProps,
   "groups" | "repositories" | "pathname" | "onExpand"
@@ -58,6 +59,7 @@ export type UseTreeMenuProps = Pick<
   | "onEditProject"
   | "onEditRepository"
   | "onAddRepository"
+  | "onAddRepositories"
   | "onCommit"
 > & {
   step: (item: TreeItem, offset: -1 | 1) => (() => void) | undefined;

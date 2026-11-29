@@ -2,12 +2,14 @@ import { useQueryClient } from "@tanstack/react-query";
 import {
   ArrowDown,
   ArrowUp,
+  Code,
   Copy,
   ExternalLink,
   FolderInput,
   GitBranch,
   GitCommitHorizontal,
   GitPullRequestArrow,
+  ListPlus,
   Play,
   Plus,
   Settings2,
@@ -102,6 +104,11 @@ export const useTreeMenu = (props: UseTreeMenuProps) => {
       Icon: Plus,
       onSelect: () => props.onAddRepository(group.id),
     },
+    {
+      label: t("Add Multiple Repositories"),
+      Icon: ListPlus,
+      onSelect: () => props.onAddRepositories(group.id),
+    },
     "separator",
     {
       label: t("Edit Project"),
@@ -159,6 +166,11 @@ export const useTreeMenu = (props: UseTreeMenuProps) => {
         label: t("Open Terminal"),
         Icon: Terminal,
         onSelect: () => void act(repo, "terminal"),
+      },
+      {
+        label: t("Open in VS Code"),
+        Icon: Code,
+        onSelect: () => void act(repo, "vscode"),
       },
       {
         label: t("Copy Path"),

@@ -1,5 +1,11 @@
 # Implementation Plan — DevBench
 
+## Màu dòng INFO trong Logs (2026-11-29)
+
+- Nhận diện tiền tố INFO sau khi bỏ mã ANSI, tô xanh từng dòng kể cả từ stderr.
+- Thêm token INFO cho bốn palette; giữ màu lỗi và sự kiện system hiện có.
+- Kiểm tra chunk chứa nhiều mức log, typecheck/test/build; ghi kết quả thực tế.
+
 ## Thư mục chạy riêng cho repository (2026-11-26)
 
 - Thêm `workingDirectory` tùy chọn trong schema/form; trống dùng thư mục repo,

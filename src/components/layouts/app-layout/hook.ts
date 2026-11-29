@@ -3,7 +3,7 @@ import { useNavigate, useRouterState } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 
-import type { ProjectInput } from "@shared/contracts";
+import type { ProjectInput, SaveProjects } from "@shared/contracts";
 import { themeSchema, type SaveGroup } from "@shared/workspace";
 import { projectsApi } from "~/api/api-list/projects";
 import { useActionNotify } from "~/hooks/useActionNotify";
@@ -52,6 +52,7 @@ export const useAppLayout = (_props: UseAppLayoutProps) => {
   const [editingGroupId, setEditingGroupId] = useState<string | null>(null);
   const [repositoryEditor, setRepositoryEditor] =
     useState<RepositoryEditor | null>(null);
+  const [bulkGroupId, setBulkGroupId] = useState<string | null>(null);
   const [committingId, setCommittingId] = useState<string | null>(null);
   // Looked up by ID so the dialog sees the live runtime status.
   const editingGroup = workspace.data?.groups.find(
@@ -78,6 +79,10 @@ export const useAppLayout = (_props: UseAppLayoutProps) => {
     setMobileOpen(false);
     setRepositoryEditor({ groupId });
   };
+  const addRepositories = (groupId: string) => {
+    setMobileOpen(false);
+    setBulkGroupId(groupId);
+  };
   const commitRepository = (id: string) => {
     setMobileOpen(false);
     setCommittingId(id);
@@ -95,6 +100,14 @@ export const useAppLayout = (_props: UseAppLayoutProps) => {
       setExpanded((current) =>
         current.includes(groupId) ? current : [...current, groupId],
       );
+    await client.invalidateQueries({ queryKey: ["projects"] });
+  };
+  const saveRepositories = async (values: SaveProjects) => {
+    const added = await projectsApi.saveMany(values);
+    toast.success(t("Repositories added: {0}", { 0: added.length }));
+    setExpanded((current) =>
+      current.includes(values.groupId) ? current : [...current, values.groupId],
+    );
     await client.invalidateQueries({ queryKey: ["projects"] });
   };
   const [collapsed, setCollapsed] = useState(
@@ -153,6 +166,10 @@ export const useAppLayout = (_props: UseAppLayoutProps) => {
     editGroup,
     editRepository,
     addRepository,
+    addRepositories,
+    saveRepositories,
+    bulkGroupId,
+    closeBulkEditor: () => setBulkGroupId(null),
     commitRepository,
     repositoryEditor,
     committingRepository,

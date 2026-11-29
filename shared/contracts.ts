@@ -16,7 +16,12 @@ import type {
   PortRecord,
   SystemInfo,
 } from "./system";
-import type { DetectFolderRequest, FolderSuggestion } from "./detect";
+import type {
+  DetectFolderRequest,
+  FolderScan,
+  FolderSuggestion,
+  ScanFolderRequest,
+} from "./detect";
 import type {
   ShellEvent,
   ShellOpenRequest,
@@ -64,6 +69,11 @@ export const saveSchema = z.object({
   id: idSchema.optional(),
   input: projectInputSchema,
 });
+/** Several new repositories for one project, saved together or not at all. */
+export const saveManySchema = z.object({
+  groupId: idSchema,
+  inputs: z.array(projectInputSchema).min(1).max(200),
+});
 export const stageSchema = z.object({
   id: idSchema,
   paths: z.array(z.string().min(1)).min(1),
@@ -79,6 +89,7 @@ export type Project = z.infer<typeof projectSchema>;
 export type Repository = Project;
 export type Config = z.infer<typeof configSchema>;
 export type SaveProject = z.infer<typeof saveSchema>;
+export type SaveProjects = z.infer<typeof saveManySchema>;
 export type StageRequest = z.infer<typeof stageSchema>;
 export type CommitRequest = z.infer<typeof commitSchema>;
 export type ProcessStatus =
@@ -173,16 +184,19 @@ export type DesktopApi = {
   previewRestore: (id: string) => Promise<Result<ImportPreview>>;
   list: () => Promise<Result<ProjectView[]>>;
   saveProject: (value: SaveProject) => Promise<Result<Project>>;
+  saveProjects: (value: SaveProjects) => Promise<Result<Project[]>>;
   pickFolder: () => Promise<Result<string | null>>;
   detectFolder: (
     request: DetectFolderRequest,
   ) => Promise<Result<FolderSuggestion>>;
+  scanFolder: (request: ScanFolderRequest) => Promise<Result<FolderScan>>;
   run: (id: string) => Promise<Result<Runtime>>;
   stop: (id: string) => Promise<Result<Runtime>>;
   runAll: () => Promise<Result<BatchResult[]>>;
   logs: (id: string) => Promise<Result<LogEntry[]>>;
   copyPath: (id: string) => Promise<Result<void>>;
   openTerminal: (id: string) => Promise<Result<void>>;
+  openVsCode: (id: string) => Promise<Result<void>>;
   openWeb: (id: string) => Promise<Result<void>>;
   openRemote: (id: string) => Promise<Result<void>>;
   shellOpen: (request: ShellOpenRequest) => Promise<Result<ShellSnapshot>>;

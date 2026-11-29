@@ -177,6 +177,23 @@ export const vietnamese: Record<string, string> = {
   "Save Project": "Lưu project",
   "Open project": "Mở project",
   "Add Repository": "Thêm repository",
+  "Add Multiple Repositories": "Thêm nhiều repository",
+  "Choose a folder, then tick the subfolders to add.":
+    "Chọn một thư mục, rồi tích các thư mục con cần thêm.",
+  "Parent folder": "Thư mục cha",
+  "Browse parent folder": "Chọn thư mục cha",
+  "Scanning folder…": "Đang quét thư mục…",
+  "Subfolders: {0} · Git repositories: {1}":
+    "Thư mục con: {0} · Git repository: {1}",
+  "Only folders directly inside it are listed.":
+    "Chỉ liệt kê các thư mục nằm ngay bên trong.",
+  "This folder has no subfolders.": "Thư mục này không có thư mục con.",
+  "Folders not listed: {0}. Choose a more specific folder.":
+    "Số thư mục chưa được liệt kê: {0}. Hãy chọn thư mục cụ thể hơn.",
+  "Already added": "Đã thêm",
+  "Add selected ({0})": "Thêm mục đã chọn ({0})",
+  "Repositories added: {0}": "Đã thêm repository: {0}",
+  "Choose an absolute folder.": "Hãy chọn đường dẫn thư mục tuyệt đối.",
   "Edit Repository": "Sửa repository",
   "Save Repository": "Lưu repository",
   Run: "Chạy",
@@ -186,6 +203,9 @@ export const vietnamese: Record<string, string> = {
   "Stop project": "Dừng project",
   "Open Web": "Mở Web",
   "Open Terminal": "Mở Terminal",
+  "Open in VS Code": "Mở bằng VS Code",
+  "Visual Studio Code was not found. Install it or add it to PATH.":
+    "Không tìm thấy Visual Studio Code. Hãy cài đặt hoặc thêm vào PATH.",
   "Open GitHub": "Mở GitHub",
   "Filled from {0}.": "Đã điền từ {0}.",
   "{0}: {1} repositories failed": "{0}: {1} repository bị lỗi",

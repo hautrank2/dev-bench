@@ -14,7 +14,7 @@ Google account
 
 Repository có thêm `workingDirectory` tùy chọn (tối đa 4096 ký tự) cho Run/Run All:
 để trống dùng folder repo, tương đối tính từ repo, tuyệt đối dùng trực tiếp.
-Git/Copy Path/Open Terminal giữ folder repo. Đường dẫn được lưu trong cấu hình,
+Git/Copy Path/Open Terminal/Open in VS Code giữ folder repo. Đường dẫn được lưu trong cấu hình,
 JSON/cloud backup; dữ liệu cũ thiếu field vẫn dùng thư mục repo.
 
 Project là nhóm có tên và mô tả. Repo/service mới có folder, command, URL,
@@ -111,6 +111,18 @@ trong script, config Vite, `PORT` trong `.env` hoặc mặc định của framew
 project .NET (`dotnet run`, `launchSettings.json`) hoặc Docker Compose. Chỉ đọc
 tệp, không chạy lệnh; từ `.env` chỉ lấy số port. Giá trị bạn đã gõ được giữ
 nguyên; mở form sửa mà không đổi đường dẫn thì không thay đổi gì.
+
+## Thêm nhiều repository cùng lúc
+
+Trang project (và menu chuột phải của project trên sidebar) có **Thêm nhiều
+repository**. Chọn một thư mục cha, app liệt kê các thư mục con ngay bên trong:
+thư mục có `.git` đứng trước và được đếm riêng; bỏ qua thư mục ẩn và
+`node_modules`, tối đa 200 mục. Tích thư mục cần thêm rồi chỉnh tên, Run
+command, Web URL và Include in Run All; command/URL được điền sẵn như khi chọn
+một thư mục, không nhận ra thì để trống. Thư mục đã có trong bộ cấu hình bị
+khóa. Tất cả mục đã chọn được lưu trong một lần ghi: một thư mục lỗi thì không
+mục nào được thêm. Working directory chỉnh sau trong Sửa repository. Chỉ đọc
+tệp, không chạy lệnh.
 
 ## Run và Git
 

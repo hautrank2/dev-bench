@@ -112,9 +112,12 @@ communication and delivery documentation are Vietnamese.
 - Browse opens at the last folder chosen with it (userData/last-folder.json,
   per machine, never exported).
 - The tree's right-click menu offers the same actions as the Projects page:
-  Run/Stop, Open Web/remote, Open Terminal, Copy Path and a Git submenu for a
-  repository; Run/Stop project and Add Repository for a project. Stop buttons
-  and menu items use the destructive color.
+  Run/Stop, Open Web/remote, Open Terminal, Open in VS Code, Copy Path and a Git submenu for a
+  repository; Run/Stop project, Add Repository and Add Multiple Repositories
+  for a project. Stop buttons and menu items use the destructive color.
+- Add Multiple Repositories lists only the immediate subfolders of a chosen
+  folder (Git ones first; hidden and node_modules skipped, max 200), disables
+  folders already saved in the set and saves all ticked rows in one write.
 - Messages: action results and errors raise a toast (useNotify /
   useActionNotify), never an inline result box on the page. Errors and results
   with output are also kept by MessagesProvider and opened from the header bell:

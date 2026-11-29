@@ -1,5 +1,17 @@
 # Kết quả kiểm tra trên Windows
 
+## Thêm nhiều repository từ một thư mục — 28/11/2026
+
+- `pnpm typecheck`, `pnpm build` qua; `pnpm test` 91/92, lỗi còn lại là test cũ
+  `disables Git cleanly for a non-repo` (fixture nằm trong chính checkout này;
+  `tests/git.test.ts` qua 9/9 khi đặt `GIT_CEILING_DIRECTORIES` là
+  `.test-artifacts`).
+- Bản build chạy bằng Playwright với userData và thư mục tạm, hộp thoại chọn
+  thư mục được thay bằng giá trị cố định: quét 6 thư mục con (2 Git), thêm 3
+  repo với command/URL tự điền, mở lại thấy 3 mục Already added; cửa sổ 720×480
+  vẫn thấy nút Thêm; không có page error. Chỉ xem Light, tiếng Anh; chưa thử
+  hộp thoại chọn thư mục thật, mục trong menu sidebar, chưa tạo installer.
+
 ## Hộp thoại Git Commit hai cột, Select all — 27/11/2026
 
 - Unstaged và Staged nằm hai cột (cửa sổ hẹp thì xếp dọc), mỗi danh sách cao
@@ -490,3 +502,32 @@ kết quả; chuông đếm mục chưa đọc; mở chi tiết, xoá một mụ
 lại app thì danh sách trống; xem panel ở Light và Dark. Run All, lỗi tải
 workspace, Commit và lỗi Settings chưa thử trên app thật (Run All, Commit và
 Settings cũng chưa có test riêng cho đường thông báo).
+
+## Màu INFO trong Logs (2026-11-29, Windows)
+
+Đổi dòng có tiền tố INFO sang token xanh dương trong cả bốn palette, kể cả
+khi process ghi ra stderr. Tách màu theo dòng trong cùng chunk; giữ màu đỏ
+cho stderr khác và màu muted cho system. Bỏ ANSI trước khi nhận diện INFO.
+
+`pnpm typecheck` và `pnpm build` qua. Ba test log-output qua: INFO có ANSI,
+INFO/ERROR chung chunk, giữ nguyên khoảng trắng/xuống dòng, stdout và system.
+Lần chạy toàn bộ test trong sandbox: 89/95 qua, 6 lỗi ở Git/process. Chạy lại
+Git/process/log-output ngoài sandbox: 19/20 qua; chỉ còn lỗi cũ
+`disables Git cleanly for a non-repo` (fixture nằm trong Git repo của client).
+Build có cảnh báo Zod pure annotation và bundle lớn hơn 500 kB.
+
+Chưa kiểm tra trực quan dòng INFO trên app đã cài hoặc đóng gói lại installer.
+
+## Stop dừng hết cây process; Open in VS Code (2026-11-29, Windows)
+
+Stop chụp danh sách process con trước khi `taskkill /T /F`, rồi diệt từng PID
+còn sống; `taskkill` trả 255 vì một process con đã tự thoát không còn làm Stop
+thất bại. Stop lỗi khi shell đã thoát thì bỏ PID cũ để Run hiện lại.
+Test mới (cây 3 tầng, process con liên tục thoát) lỗi "Stop failed" 3/3 lần
+trên code cũ, qua trên code mới. `pnpm test` 95/96 (chỉ còn lỗi cũ
+`disables Git cleanly for a non-repo`), `pnpm typecheck`, `pnpm build` qua.
+Chưa bấm Stop với py-server trong app thật.
+
+Open in VS Code (menu ⋯ của repo và menu chuột phải trên cây) mở `Code.exe`
+trực tiếp, không qua `code.cmd`. Đã kiểm tra `Code.exe` có ở
+`%LOCALAPPDATA%\Programs\Microsoft VS Code`; chưa bấm thử trong app, chưa thử macOS.

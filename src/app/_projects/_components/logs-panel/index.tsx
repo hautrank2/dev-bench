@@ -12,6 +12,7 @@ import { cn } from "~/lib/utils";
 import { useLocale } from "~/providers/locale/context";
 
 import { useLogsPanel } from "./hook";
+import { LogOutput } from "./log-output";
 import type { LogsPanelProps } from "./type";
 
 export const LogsPanel = (props: LogsPanelProps) => {
@@ -63,15 +64,7 @@ export const LogsPanel = (props: LogsPanelProps) => {
               {new Date(entry.time).toLocaleTimeString(dateLocale)} [
               {entry.stream}]
             </span>
-            <pre
-              className={cn(
-                "m-0 whitespace-pre-wrap break-all",
-                entry.stream === "stderr" && "text-terminal-error",
-                entry.stream === "system" && "text-terminal-muted",
-              )}
-            >
-              {entry.text.replace(/\x1b\[[0-9;]*[A-Za-z]/g, "")}
-            </pre>
+            <LogOutput stream={entry.stream} text={entry.text} />
           </div>
         ))}
       </div>
