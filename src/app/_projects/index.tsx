@@ -114,13 +114,16 @@ export const Projects = (props: ProjectsProps) => {
             size={iconOnly ? "icon-sm" : "sm"}
             variant="outline"
             aria-label={iconOnly ? t("Open Web") : undefined}
+            title={iconOnly ? undefined : t("Open Web")}
             onClick={() => void state.action(repo, "web")}
           >
             <ExternalLink />
-            {!iconOnly && t("Open Web")}
+            {!iconOnly && t("Open")}
           </Button>,
         )}
+        {/* Cards and the repository page keep the remote link in the menu. */}
         {remote &&
+          iconOnly &&
           withTooltip(
             iconOnly,
             t(remote.label),
@@ -134,6 +137,16 @@ export const Projects = (props: ProjectsProps) => {
               {!iconOnly && t(remote.label)}
             </Button>,
           )}
+        {!iconOnly && (
+          <Button
+            size="sm"
+            variant="text"
+            onClick={() => state.setEditor({ project: repo })}
+          >
+            <Settings2 />
+            {t("Edit")}
+          </Button>
+        )}
         {!props.repositoryId &&
           withTooltip(
             iconOnly,
@@ -158,12 +171,22 @@ export const Projects = (props: ProjectsProps) => {
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-52">
-            <DropdownMenuItem
-              onSelect={() => state.setEditor({ project: repo })}
-            >
-              <Settings2 />
-              {t("Edit Repository")}
-            </DropdownMenuItem>
+            {iconOnly && (
+              <DropdownMenuItem
+                onSelect={() => state.setEditor({ project: repo })}
+              >
+                <Settings2 />
+                {t("Edit Repository")}
+              </DropdownMenuItem>
+            )}
+            {remote && !iconOnly && (
+              <DropdownMenuItem
+                onSelect={() => void state.action(repo, "remote")}
+              >
+                <remote.Icon />
+                {t(remote.label)}
+              </DropdownMenuItem>
+            )}
             <DropdownMenuItem
               onSelect={() => void state.action(repo, "copyPath")}
             >
@@ -268,21 +291,37 @@ export const Projects = (props: ProjectsProps) => {
                 <Settings2 />
                 {t("Edit Project")}
               </Button>
-              <Button
-                variant="outline"
-                onClick={() => state.setEditor({ groupId: props.projectId })}
-              >
-                <Plus />
-                {t("Add Repository")}
-              </Button>
-              <Button
-                variant="outline"
-                disabled={!state.activeGroup}
-                onClick={() => state.setBulkGroupId(props.projectId)}
-              >
-                <ListPlus />
-                {t("Add Multiple Repositories")}
-              </Button>
+              <div className="projects-add-repository flex">
+                <Button
+                  variant="outline"
+                  className="rounded-r-none"
+                  onClick={() => state.setEditor({ groupId: props.projectId })}
+                >
+                  <Plus />
+                  {t("Add Repository")}
+                </Button>
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button
+                      size="icon"
+                      variant="outline"
+                      className="-ml-px rounded-l-none"
+                      aria-label={t("More ways to add repositories")}
+                    >
+                      <MoreHorizontal />
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="end">
+                    <DropdownMenuItem
+                      disabled={!state.activeGroup}
+                      onSelect={() => state.setBulkGroupId(props.projectId)}
+                    >
+                      <ListPlus />
+                      {t("Add Multiple Repositories")}
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              </div>
               <Button
                 variant="destructive"
                 disabled={
@@ -292,7 +331,7 @@ export const Projects = (props: ProjectsProps) => {
                 onClick={() => void state.runGroup(props.projectId ?? "", true)}
               >
                 <Square />
-                {t("Stop project")}
+                {t("Stop All")}
               </Button>
               <Button
                 variant="primary"
@@ -301,7 +340,7 @@ export const Projects = (props: ProjectsProps) => {
                 onClick={() => void state.runGroup(props.projectId ?? "")}
               >
                 <Play />
-                {t("Run project")}
+                {t("Run All")}
               </Button>
             </>
           ) : (

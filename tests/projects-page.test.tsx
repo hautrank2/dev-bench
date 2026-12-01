@@ -132,11 +132,44 @@ describe("projects page", () => {
 
   it("hides the project set row on a project page and links to GitHub", async () => {
     mount("g1");
-    const link = await screen.findByRole("button", { name: "Open GitHub" });
-    expect(screen.getByText("3 changed files")).toBeInTheDocument();
+    expect(await screen.findByText("3 changed files")).toBeInTheDocument();
     expect(
       screen.queryByRole("combobox", { name: "Active project set" }),
     ).not.toBeInTheDocument();
+    // Project page: compact add group, Run All / Stop All, Open, Edit outside.
+    expect(screen.getByRole("button", { name: "Run All" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Stop All" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "Add Multiple Repositories" }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.getAllByRole("button", { name: "Edit" }).length,
+    ).toBeGreaterThan(0);
+    expect(
+      screen.getAllByRole("button", { name: "Open" }).length,
+    ).toBeGreaterThan(0);
+    expect(
+      screen.queryByRole("button", { name: "Open GitHub" }),
+    ).not.toBeInTheDocument();
+    fireEvent.keyDown(
+      screen.getByRole("button", { name: "More ways to add repositories" }),
+      { key: "Enter" },
+    );
+    expect(
+      await screen.findByRole("menuitem", {
+        name: "Add Multiple Repositories",
+      }),
+    ).toBeInTheDocument();
+    fireEvent.keyDown(document.activeElement ?? document.body, {
+      key: "Escape",
+    });
+    fireEvent.keyDown(
+      screen.getByRole("button", { name: "Actions for server" }),
+      { key: "Enter" },
+    );
+    const link = await screen.findByRole("menuitem", { name: "Open GitHub" });
     fireEvent.click(link);
     await waitFor(() => expect(api.remote).toHaveBeenCalledWith("r2"));
   });

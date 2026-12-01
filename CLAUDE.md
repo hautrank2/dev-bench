@@ -103,6 +103,10 @@ communication and delivery documentation are Vietnamese.
   credentials are never opened.
   Scope all actions by the selected repo ID; show a missing-repo state when it
   does not belong to the active project/set.
+- Project page toolbar: Edit Project, Add Repository joined with a "…" menu
+  (Add Multiple Repositories), Stop All (destructive), Run All. Repository
+  cards and the repository page show Run/Stop, Open (web URL), Edit, Logs and
+  a "…" menu holding the GitHub/GitLab link; the Projects table keeps icons.
 - Projects and repositories are reordered on the sidebar tree by drag and drop
   or the right-click Move items; a repository can move to another project when
   it is not active. The saved array order drives every list.

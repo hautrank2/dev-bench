@@ -1,5 +1,15 @@
 # Kết quả kiểm tra trên Windows
 
+## Thanh công cụ trang project và repository — 30/11/2026
+
+- Trang project: Add Repository ghép với nút ba chấm (menu Add Multiple
+  Repositories); Run project/Stop project đổi thành Run All/Stop All.
+- Thẻ repository và trang repository: Open Web hiện nhãn **Open**, link
+  GitHub/GitLab chuyển vào menu ba chấm, nút **Edit** nằm ngoài. Bảng
+  Projects vẫn giữ nút icon như cũ.
+- `pnpm typecheck`, `pnpm build` qua; `pnpm test` 95/96 (lỗi cũ
+  `disables Git cleanly for a non-repo`). Chưa mở app thật để xem giao diện.
+
 ## Thêm nhiều repository từ một thư mục — 28/11/2026
 
 - `pnpm typecheck`, `pnpm build` qua; `pnpm test` 91/92, lỗi còn lại là test cũ
