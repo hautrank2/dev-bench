@@ -297,6 +297,13 @@ export class GitService {
     }
   }
 
+  /** Forgets the last failed operation of this checkout. */
+  async clearError(project: Project) {
+    // A missing folder or repository has no saved operation error to show.
+    const location = await this.location(project).catch(() => undefined);
+    if (location && this.errors.delete(location.key)) this.changed();
+  }
+
   stage(project: Project, paths: string[]) {
     return this.write(project, "Stage", async (root, branch) => {
       const snapshot = await this.snapshotAt(root, branch);

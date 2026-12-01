@@ -92,6 +92,21 @@ export class ProcessManager {
   logs(id: string): LogEntry[] {
     return [...this.session(id).logs];
   }
+  // The sequence keeps counting, so later entries never reuse a cleared one.
+  clearLogs(id: string) {
+    this.session(id).logs = [];
+  }
+  /** Dismisses a failure. A process that is still alive goes back to Running. */
+  clearError(id: string) {
+    const session = this.session(id);
+    const { status, pid, startedAt } = session.runtime;
+    // Starting and Stopping belong to the task in flight.
+    if (status !== "Failed") return;
+    session.runtime = session.child
+      ? { status: "Running", pid, startedAt }
+      : { status: "Stopped" };
+    this.changed();
+  }
 
   private log(session: Session, stream: LogEntry["stream"], text: string) {
     // A single oversized stdout chunk must not bypass the bounded buffer.
@@ -213,10 +228,7 @@ export class ProcessManager {
           process.kill(-pid, "SIGTERM");
         }
         const deadline = Date.now() + 10000;
-        while (
-          (session.child || tree.some(isAlive)) &&
-          Date.now() < deadline
-        ) {
+        while ((session.child || tree.some(isAlive)) && Date.now() < deadline) {
           if (process.platform !== "win32" && Date.now() > deadline - 8000) {
             try {
               process.kill(-pid, "SIGKILL");

@@ -19,6 +19,7 @@ import {
   Settings2,
   Square,
   Terminal,
+  Trash2,
   Upload,
 } from "lucide-react";
 import type { ReactNode } from "react";
@@ -618,11 +619,24 @@ export const Projects = (props: ProjectsProps) => {
                   </p>
                 )}
                 {(repo.runtime.error || repo.git.error) && (
-                  <p className="whitespace-pre-wrap break-words rounded-md bg-destructive/5 p-3 text-xs text-destructive">
-                    {t(repo.runtime.error ?? "")}
-                    {repo.runtime.error && repo.git.error ? "\n" : ""}
-                    {t(repo.git.error ?? "")}
-                  </p>
+                  <div className="projects-repository-error flex items-start gap-2 rounded-md bg-destructive/5 p-3 text-xs text-destructive">
+                    <p className="min-w-0 flex-1 whitespace-pre-wrap break-words">
+                      {t(repo.runtime.error ?? "")}
+                      {repo.runtime.error && repo.git.error ? "\n" : ""}
+                      {t(repo.git.error ?? "")}
+                    </p>
+                    {props.repositoryId && (
+                      <Button
+                        size="icon-xs"
+                        variant="ghost-destructive"
+                        aria-label={t("Delete error")}
+                        title={t("Delete error")}
+                        onClick={() => void state.clearErrors(repo)}
+                      >
+                        <Trash2 />
+                      </Button>
+                    )}
+                  </div>
                 )}
               </article>
             ))}

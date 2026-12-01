@@ -1,5 +1,6 @@
-import { ScrollText } from "lucide-react";
+import { ScrollText, Trash2 } from "lucide-react";
 
+import { Button } from "~/components/ui/button";
 import { Checkbox } from "~/components/ui/checkbox";
 import {
   Sheet,
@@ -30,13 +31,25 @@ export const LogsPanel = (props: LogsPanelProps) => {
   );
   const content = (
     <>
-      <label className="flex items-center gap-2 border-b px-6 py-3">
-        <Checkbox
-          checked={state.follow}
-          onCheckedChange={(value) => state.setFollow(value === true)}
-        />
-        {t("Follow output")}
-      </label>
+      <div className="flex items-center justify-between gap-3 border-b px-6 py-2">
+        <label className="flex items-center gap-2">
+          <Checkbox
+            checked={state.follow}
+            onCheckedChange={(value) => state.setFollow(value === true)}
+          />
+          {t("Follow output")}
+        </label>
+        <Button
+          size="sm"
+          variant="ghost-destructive"
+          loading={state.clearing}
+          disabled={!state.query.data?.length}
+          onClick={() => void state.clear()}
+        >
+          <Trash2 />
+          {t("Delete logs")}
+        </Button>
+      </div>
       <div
         ref={state.output}
         data-terminal-theme={state.terminalTheme}

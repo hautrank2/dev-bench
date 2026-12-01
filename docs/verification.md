@@ -1,5 +1,12 @@
 # Kết quả kiểm tra trên Windows
 
+## Xóa log và lỗi của repository — 01/12/2026
+
+- Tab Logs có nút **Delete logs**; trang repository có nút xóa trên khung lỗi
+  (lỗi chạy và lỗi Git). Log vẫn chỉ lưu trong bộ nhớ.
+- `pnpm typecheck`, `pnpm build` qua; `pnpm test` 95/96 (lỗi cũ
+  `disables Git cleanly for a non-repo`). Chưa thử hai nút này trên app thật.
+
 ## Thanh công cụ trang project và repository — 30/11/2026
 
 - Trang project: Add Repository ghép với nút ba chấm (menu Add Multiple

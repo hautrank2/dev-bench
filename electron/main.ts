@@ -47,11 +47,7 @@ import { scanFolder } from "./services/scan";
 import { FolderMemory } from "./services/folder-memory";
 import { ProcessManager } from "./services/processes";
 import { runDirectory } from "./services/repository-directory";
-import {
-  hydrateLoginPath,
-  openTerminal,
-  openVsCode,
-} from "./services/system";
+import { hydrateLoginPath, openTerminal, openVsCode } from "./services/system";
 import { TerminalManager } from "./services/terminals";
 import {
   findConfigFiles,
@@ -408,6 +404,15 @@ const registerActions = () => {
   handle("process:logs", idSchema, (id) => {
     store.get(id);
     return processes.logs(id);
+  });
+  handle("process:clear-logs", idSchema, (id) => {
+    store.get(id);
+    processes.clearLogs(id);
+  });
+  handle("repository:clear-errors", idSchema, async (id) => {
+    const project = store.get(id);
+    processes.clearError(id);
+    await git.clearError(project);
   });
   handle("system:copy-path", idSchema, (id) =>
     clipboard.writeText(store.get(id).folder),

@@ -63,6 +63,14 @@ export const useProjects = (props: UseProjectsProps) => {
       await query.refetch();
     }
   };
+  const clearErrors = async (project: ProjectView) => {
+    try {
+      await projectsApi.clearErrors(project.id);
+      await query.refetch();
+    } catch (error) {
+      report.error("Could not delete the error", error);
+    }
+  };
   const runAll = async () => {
     if (batchBusy) return;
     setBatchBusy(true);
@@ -201,6 +209,7 @@ export const useProjects = (props: UseProjectsProps) => {
     batchBusy,
     pending,
     action,
+    clearErrors,
     runAll,
     save,
     bulkGroupId,

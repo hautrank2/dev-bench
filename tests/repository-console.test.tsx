@@ -79,9 +79,23 @@ vi.mock("../src/api/api-list/terminal", () => ({
     },
   },
 }));
-vi.mock("../src/api/api-list/projects", () => ({
-  projectsApi: { logs: vi.fn(async () => []) },
-}));
+const api = vi.hoisted(() => {
+  const entries = [
+    {
+      sequence: 1,
+      time: "2026-01-01T00:00:00.000Z",
+      stream: "stdout",
+      text: "server ready",
+    },
+  ];
+  return {
+    logs: vi.fn(async () => [...entries]),
+    clearLogs: vi.fn(async () => {
+      entries.length = 0;
+    }),
+  };
+});
+vi.mock("../src/api/api-list/projects", () => ({ projectsApi: api }));
 vi.stubGlobal(
   "ResizeObserver",
   class {
@@ -125,6 +139,14 @@ describe("repository console", () => {
       "true",
     );
     expect(shell.open).not.toHaveBeenCalled();
+    expect(await screen.findByText("server ready")).toBeInTheDocument();
+    const clear = screen.getByRole("button", { name: "Delete logs" });
+    fireEvent.click(clear);
+    await waitFor(() => expect(api.clearLogs).toHaveBeenCalledWith("r1"));
+    await waitFor(() =>
+      expect(screen.queryByText("server ready")).not.toBeInTheDocument(),
+    );
+    expect(clear).toBeDisabled();
 
     fireEvent.mouseDown(screen.getByRole("tab", { name: "Terminal" }), {
       button: 0,

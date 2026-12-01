@@ -98,6 +98,16 @@ describe("Windows process lifecycle", () => {
     expect(
       manager.logs(first.project.id).some((log) => log.stream === "stderr"),
     ).toBe(true);
+    // Deleting logs and errors is per repository and never touches processes.
+    manager.clearLogs(first.project.id);
+    expect(manager.logs(first.project.id)).toEqual([]);
+    expect(manager.logs(second.project.id)).not.toEqual([]);
+    expect(manager.runtime(first.project.id).status).toBe("Running");
+    expect(manager.runtime(bad.id).status).toBe("Failed");
+    manager.clearError(bad.id);
+    expect(manager.runtime(bad.id)).toEqual({ status: "Stopped" });
+    manager.clearError(second.project.id);
+    expect(manager.runtime(second.project.id).status).toBe("Running");
     await manager.stop(first.project);
     await until(() => portAvailable(first.port));
     expect(await portAvailable(second.port)).toBe(false);
