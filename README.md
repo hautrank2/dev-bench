@@ -265,7 +265,7 @@ keep the current local choice on restore.
 
 ## Google account and cloud backup
 
-The backend lives in the separate **dev-bench-server** repository (ASP.NET Core
+The backend lives in the separate **hau-bench-server** repository (ASP.NET Core
 .NET 10 + MongoDB). This repository only holds the Electron + React desktop
 app; .NET is not needed to build it, and it never starts the backend. The
 backend does not depend on the desktop source.
@@ -307,7 +307,7 @@ pnpm dist:win
 
 - Vitest/RTL and desktop integration tests use temporary repositories and
   processes in `.test-artifacts/`.
-- Backend/MongoDB tests run separately in the `dev-bench-server` repository.
+- Backend/MongoDB tests run separately in the `hau-bench-server` repository.
 - Desktop smoke tests drive the production renderer in real Electron.
 - Cloud smoke connects to the .NET harness in the API repository; see
   `docs/cloud-setup.md`. Google identity is faked only in tests; production

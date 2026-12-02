@@ -12,7 +12,7 @@ const userData = path.join(root, "user-data");
 const origin = process.env.DEV_BENCH_TEST_API_ORIGIN;
 if (!origin || new URL(origin).hostname !== "127.0.0.1")
   throw new Error(
-    "Start dev-bench-server test harness with --serve, then set DEV_BENCH_TEST_API_ORIGIN=http://127.0.0.1:14318",
+    "Start hau-bench-server test harness with --serve, then set DEV_BENCH_TEST_API_ORIGIN=http://127.0.0.1:14318",
   );
 const health = await fetch(`${origin}/health`);
 assert(health.ok, "The .NET test harness is unavailable");

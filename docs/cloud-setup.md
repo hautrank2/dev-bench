@@ -1,6 +1,6 @@
 # Kết nối backend DevBench API
 
-Backend đã tách sang repo **dev-bench-server**, dùng ASP.NET Core .NET 10 + MongoDB.
+Backend đã tách sang repo **hau-bench-server**, dùng ASP.NET Core .NET 10 + MongoDB.
 Repo desktop không còn server Node/Fastify hoặc secret backend. Hai repo build,
 phát hành độc lập và giao tiếp bằng HTTP contract hiện có.
 
@@ -43,7 +43,7 @@ Project/Git/process/export/import local vẫn hoạt động khi không có back
 
 ## Chạy backend cho người phát triển
 
-Xem README repo `dev-bench-server` để cấu hình MongoDB, Google OAuth, chạy .NET
+Xem README repo `hau-bench-server` để cấu hình MongoDB, Google OAuth, chạy .NET
 hoặc Docker Compose. Lệnh chạy tại repo API:
 
 ```powershell

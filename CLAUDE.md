@@ -27,7 +27,7 @@ communication and delivery documentation are Vietnamese.
 ## Adaptations of imported reusable rules
 
 - Vite/Electron, not Next.js: no Server Components, App Router or use client.
-- Backend lives in the separate `dev-bench-server` repo (ASP.NET Core .NET 10 +
+- Backend lives in the separate `hau-bench-server` repo (ASP.NET Core .NET 10 +
   MongoDB). This repo contains only the Electron desktop and React renderer.
   Desktop OAuth coordination, HTTP and encrypted sessions belong in main;
   renderer uses IPC. Never ship MongoDB credentials or Google client secrets.
