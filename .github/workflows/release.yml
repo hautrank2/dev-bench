@@ -1,5 +1,5 @@
 name: Release
-# Push a tag such as v1.0.0 to build the installers and publish a GitHub Release.
+# Push a tag such as v0.2.2 to build the installers and publish a GitHub Release.
 # The tag is the version source: package.json is set from it before building.
 on:
   push:

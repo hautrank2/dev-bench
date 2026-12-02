@@ -9,6 +9,22 @@ communication and delivery documentation are Vietnamese.
 @docs/rules/source-code-rule.md
 @docs/rules/complex-component-rule.md
 
+## Commands
+
+- `pnpm dev`: esbuild bundles electron/ to dist-electron/, Vite serves the
+  renderer on 127.0.0.1:5173, then Electron starts. Renderer has HMR; restart
+  after changing electron/ or shared/. Never test in a plain browser.
+- `pnpm typecheck`, `pnpm test` (Vitest, files in tests/, run serially).
+- Single test: `pnpm vitest run tests/git.test.ts` or add `-t "<name>"`.
+- Smoke tests on the built app: `pnpm test:e2e`, `pnpm test:i18n-e2e`,
+  `pnpm test:cloud-e2e` (each runs `pnpm build` first).
+- `pnpm build` = typecheck + vite build + scripts/build-electron.mjs.
+- Packaging: `pnpm dist:win` (NSIS), `pnpm pack:win` (unpacked dir),
+  `pnpm dist:mac` (macOS only). Output in release/.
+- `pnpm format` (Prettier), `pnpm icons` (regenerate brand PNG/ICO).
+- `.env` `DEV_BENCH_API_ORIGIN` is baked in at dev/build time
+  (scripts/electron-env.mjs); a URL saved in Settings overrides it.
+
 ## Stack and structure
 
 - Electron + React 19 + Vite + TypeScript strict + Tailwind CSS v4.
@@ -21,6 +37,11 @@ communication and delivery documentation are Vietnamese.
   _private; see src/lib/file-router.tsx). Features in _projects/_inspect; complex components use
   index.tsx, hook.ts, type.ts. src/components/ui/: shadcn primitives.
 - src/api/api-list/: typed renderer action functions via preload bridge.
+- IPC flow for a new action touches four places: the `DesktopApi` type in
+  shared/contracts.ts, `ipcRenderer.invoke("<area>:<action>")` in
+  electron/preload.ts, a Zod-validated `handle(channel, schema, fn)` in
+  electron/main.ts delegating to electron/services/*, and a wrapper in
+  src/api/api-list/ consumed through TanStack Query.
 - src/providers/, src/lib/, src/types/, src/utils/: shared code.
 - tests/: isolated integration fixtures. docs/: setup and verification.
 
@@ -140,6 +161,10 @@ communication and delivery documentation are Vietnamese.
   at start and every 4h; [required] in release notes forces a blocking
   dialog (update or quit). Header shows New version available; /releases
   lists versions. Automated runs (DEV_BENCH_TEST_USER_DATA) never check.
+  v0.2.0 (still named DevBench) has no updater; testing the update prompt
+  needs an installed build of v0.2.1 or later plus a newer release. 1.0.0 is
+  reserved for the first polished public release; old 1.0.0/1.1.0 tags were
+  renamed to v0.2.0/v0.2.1, so installs of those must be reinstalled by hand.
   The removed Processes URL redirects to Projects for old links. Tables use
   .table-scroll with a sticky opaque header and max-height min(65vh, 640px);
   nested repository tables use min(40vh, 320px) and their own sticky header.

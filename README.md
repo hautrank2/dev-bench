@@ -27,11 +27,11 @@ The Git tag is the version source. Pushing a `vX.Y.Z` tag runs
 the tag, builds Windows and macOS installers, and publishes a GitHub Release.
 
 ```powershell
-git tag v1.0.1
+git tag v0.2.2
 ```
 
 ```powershell
-git push origin v1.0.1
+git push origin v0.2.2
 ```
 
 A release uploads the Windows installer with its `.blockmap` and
