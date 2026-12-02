@@ -17,7 +17,8 @@ export type SidebarIconName =
   | "utilities"
   | "hosts"
   | "config-files"
-  | "settings";
+  | "settings"
+  | "releases";
 export type SidebarIconProps = {
   name: SidebarIconName;
   active: boolean;

@@ -1,4 +1,4 @@
-# DevBench brand assets
+# HauBench brand assets
 
 - Source vector: `src/assets/dev-bench.svg`.
 - `icon.png`: 512×512, transparent outside the rounded terminal mark.

@@ -51,7 +51,7 @@ export const MessageCenter = () => {
         <SheetHeader className="border-b pr-12">
           <SheetTitle>{t("Messages")}</SheetTitle>
           <SheetDescription>
-            {t("Kept in memory until DevBench closes.")}
+            {t("Kept in memory until HauBench closes.")}
           </SheetDescription>
         </SheetHeader>
         {state.messages.length === 0 ? (

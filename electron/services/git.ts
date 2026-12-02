@@ -193,7 +193,7 @@ export class GitService {
     return (remotes.find((item) => item.name === "origin") ?? remotes[0])?.web;
   }
 
-  // Local refs only: DevBench never contacts the remote to read a status.
+  // Local refs only: HauBench never contacts the remote to read a status.
   private async sync(root: string): Promise<GitSync | null> {
     try {
       const [upstream, counts] = await Promise.all([

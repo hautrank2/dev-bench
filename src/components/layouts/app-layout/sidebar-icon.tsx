@@ -9,6 +9,7 @@ import {
   Network,
   Settings2,
   Sparkles,
+  Tag,
   type IconNode,
 } from "lucide-react";
 
@@ -24,6 +25,7 @@ const outlineIcons = {
   hosts: Globe,
   "config-files": Files,
   settings: Settings2,
+  releases: Tag,
 };
 
 // Solid companions preserve the Lucide silhouettes; cutouts keep interior details legible.
@@ -191,6 +193,25 @@ const solidIcons: Record<SidebarIconName, IconNode> = {
     ["circle", { cx: "7", cy: "7", r: "4", key: "top-knob" }],
     ["circle", { cx: "17", cy: "17", r: "4", key: "bottom-knob" }],
     ["path", { d: "M11 6h11v2H11ZM2 16h11v2H2Z", key: "tracks" }],
+  ],
+  releases: [
+    [
+      "path",
+      {
+        d: "M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z",
+        key: "tag",
+      },
+    ],
+    [
+      "circle",
+      {
+        cx: "7.5",
+        cy: "7.5",
+        r: "1.5",
+        fill: "var(--sidebar-accent)",
+        key: "hole",
+      },
+    ],
   ],
 };
 

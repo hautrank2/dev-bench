@@ -1,4 +1,4 @@
-# Global Rules — DevBench
+# Global Rules — HauBench
 
 Desktop dashboard for local projects and per-machine configuration backups.
 Source of truth: dev-bench-spec.md plus latest docs/product-model.md.
@@ -134,7 +134,12 @@ communication and delivery documentation are Vietnamese.
   navigation, no placeholder tools.
 - Releases: the Git tag vX.Y.Z is the version source. Pushing the tag runs
   .github/workflows/release.yml, which sets package.json to the tag and
-  publishes Windows/macOS installers to a GitHub Release.
+  publishes Windows/macOS installers to a GitHub Release (exe, its blockmap,
+  latest.yml, dmg only). electron-updater installs updates on packaged
+  Windows; macOS (unsigned) opens the release page. Main reads GitHub Releases
+  at start and every 4h; [required] in release notes forces a blocking
+  dialog (update or quit). Header shows New version available; /releases
+  lists versions. Automated runs (DEV_BENCH_TEST_USER_DATA) never check.
   The removed Processes URL redirects to Projects for old links. Tables use
   .table-scroll with a sticky opaque header and max-height min(65vh, 640px);
   nested repository tables use min(40vh, 320px) and their own sticky header.

@@ -272,7 +272,7 @@ export const Projects = (props: ProjectsProps) => {
                   t("Repositories and services working together.")
                 : view === "processes"
                   ? t(
-                      "Processes launched by DevBench, grouped by their repository.",
+                      "Processes launched by HauBench, grouped by their repository.",
                     )
                   : t("One project. All of its repositories and services.")}
           </p>

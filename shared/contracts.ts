@@ -29,6 +29,7 @@ import type {
   ShellSnapshot,
   ShellWriteRequest,
 } from "./terminal";
+import type { ReleaseInfo, UpdateStatus } from "./updates";
 
 export const projectInputSchema = z.object({
   groupId: z.uuid().optional(),
@@ -210,5 +211,14 @@ export type DesktopApi = {
   commit: (request: CommitRequest) => Promise<Result<string>>;
   pull: (id: string) => Promise<Result<string>>;
   push: (id: string) => Promise<Result<string>>;
+  updateStatus: () => Promise<Result<UpdateStatus>>;
+  checkUpdates: () => Promise<Result<UpdateStatus>>;
+  releases: () => Promise<Result<ReleaseInfo[]>>;
+  downloadUpdate: () => Promise<Result<void>>;
+  installUpdate: () => Promise<Result<void>>;
+  /** Opens a release page on GitHub; no version opens the latest one. */
+  openRelease: (version?: string) => Promise<Result<void>>;
+  quitApp: () => Promise<Result<void>>;
+  onUpdateStatus: (callback: (status: UpdateStatus) => void) => () => void;
   onChanged: (callback: () => void) => () => void;
 };

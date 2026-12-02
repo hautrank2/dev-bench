@@ -49,6 +49,8 @@ import { ProcessManager } from "./services/processes";
 import { runDirectory } from "./services/repository-directory";
 import { hydrateLoginPath, openTerminal, openVsCode } from "./services/system";
 import { TerminalManager } from "./services/terminals";
+import { UpdateService } from "./services/updates";
+import { versionSchema } from "../shared/updates";
 import {
   findConfigFiles,
   inspectSystem,
@@ -78,10 +80,11 @@ const terminals = new TerminalManager((event) => {
 let store: ConfigStore;
 let cloud: CloudService;
 let locale: LocaleService;
+let updates: UpdateService;
 const nativeT = (message: string) => locale?.t(message) ?? message;
 let pendingImport: ImportPreview | null = null;
 let workspaceChanging = false;
-app.setName("DevBench");
+app.setName("HauBench");
 const devUrl =
   !app.isPackaged && process.env.DEV_BENCH_DEV_URL === "http://127.0.0.1:5173"
     ? process.env.DEV_BENCH_DEV_URL
@@ -303,7 +306,7 @@ const registerActions = () => {
     const snapshot = store.snapshot(appearance);
     const result = await dialog.showSaveDialog({
       title: nativeT("Export project set"),
-      defaultPath: "dev-bench-project-set.json",
+      defaultPath: "haubench-project-set.json",
       filters: [{ name: nativeT("JSON configuration"), extensions: ["json"] }],
     });
     if (result.canceled || !result.filePath) return null;
@@ -454,9 +457,27 @@ const registerActions = () => {
   );
   handle("git:pull", idSchema, (id) => git.pull(store.get(id)));
   handle("git:push", idSchema, (id) => git.push(store.get(id)));
+  handle("updates:status", z.undefined(), () => updates.status());
+  handle("updates:check", z.undefined(), () => updates.check());
+  handle("updates:releases", z.undefined(), () => updates.list());
+  handle("updates:download", z.undefined(), () => {
+    // Progress arrives through updates:status events.
+    void updates.download().catch(() => undefined);
+  });
+  handle("updates:install", z.undefined(), () => {
+    updates.assertReady();
+    void requestQuit(() => updates.install());
+  });
+  handle("updates:open", versionSchema.optional(), (version) =>
+    updates.openRelease(version),
+  );
+  handle("app:quit", z.undefined(), () => {
+    void requestQuit();
+  });
 };
 
-const requestQuit = async () => {
+/** Asks about running work, then runs finish (quit, or quit and install an update). */
+const requestQuit = async (finish = () => app.quit()) => {
   if (closing) return;
   closing = true;
   try {
@@ -478,7 +499,7 @@ const requestQuit = async () => {
         detail: nativeT(
           shells
             ? "Open terminals and the commands running in them will be closed."
-            : "Processes started outside DevBench will keep running.",
+            : "Processes started outside HauBench will keep running.",
         ),
         buttons: [
           nativeT(ids.length ? "Stop All and Quit" : "Close and Quit"),
@@ -515,7 +536,7 @@ const requestQuit = async () => {
     await terminals.closeAll();
     quitting = true;
     cloud?.cancelSignIn();
-    app.quit();
+    finish();
   } finally {
     closing = false;
   }
@@ -525,10 +546,12 @@ const requestQuit = async () => {
 if (process.env.DEV_BENCH_TEST_USER_DATA) {
   app.setPath("userData", process.env.DEV_BENCH_TEST_USER_DATA);
 } else {
-  const directory = path.join(app.getPath("appData"), "DevBench");
-  const legacyDirectory = path.join(app.getPath("appData"), "Dev Bench");
-  // Preserve projects, cloud sessions and UI preferences from the old name.
-  if (!existsSync(directory) && existsSync(legacyDirectory)) {
+  const directory = path.join(app.getPath("appData"), "HauBench");
+  // Preserve projects, cloud sessions and UI preferences from earlier names.
+  const legacyDirectory = ["DevBench", "Dev Bench"]
+    .map((name) => path.join(app.getPath("appData"), name))
+    .find((folder) => existsSync(folder));
+  if (!existsSync(directory) && legacyDirectory) {
     cpSync(legacyDirectory, directory, {
       recursive: true,
       errorOnExist: true,
@@ -574,13 +597,24 @@ else {
             nativeT(errorMessage(error)),
           ),
         );
+      updates = new UpdateService(
+        app.getVersion(),
+        // Unsigned macOS builds cannot replace themselves; they open the download page.
+        app.isPackaged &&
+          process.platform === "win32" &&
+          !process.env.PORTABLE_EXECUTABLE_DIR,
+        (status) => {
+          if (window && !window.isDestroyed())
+            window.webContents.send("updates:changed", status);
+        },
+      );
       registerActions();
       window = new BrowserWindow({
         width: 1280,
         height: 840,
         minWidth: 720,
         minHeight: 480,
-        title: "DevBench",
+        title: "HauBench",
         icon: path.join(
           __dirname,
           "assets",
@@ -607,10 +641,16 @@ else {
       });
       if (devUrl) await window.loadURL(devUrl);
       else await window.loadFile(rendererFile);
+      // Automated runs never reach GitHub.
+      if (!process.env.DEV_BENCH_TEST_USER_DATA) {
+        const check = () => void updates.check().catch(() => undefined);
+        setTimeout(check, 5000);
+        setInterval(check, 4 * 60 * 60 * 1000);
+      }
     })
     .catch((error: unknown) => {
       dialog.showErrorBox(
-        nativeT("DevBench failed to start"),
+        nativeT("HauBench failed to start"),
         nativeT(errorMessage(error)),
       );
       app.quit();

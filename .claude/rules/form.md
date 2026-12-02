@@ -76,7 +76,7 @@ form mới), lấy lỗi từ `fieldState`:
 - Select gắn server (User, Asset…) dùng `XSelect` theo `select-async.md`,
   vẫn nằm trong `Field` như ô thường.
 
-## Áp dụng trong DevBench
+## Áp dụng trong HauBench
 
 Form mới dùng Field/Controller trong src/app/_projects/_components.
 Không có các wrapper form legacy của repo tham chiếu trong project này.

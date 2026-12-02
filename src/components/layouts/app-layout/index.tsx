@@ -36,6 +36,7 @@ import { useLocale } from "~/providers/locale/context";
 import { useAppLayout } from "./hook";
 import { MessageCenter } from "./message-center";
 import { ProjectTree } from "./project-tree";
+import { UpdateNotice } from "./update-notice";
 import { SidebarIcon } from "./sidebar-icon";
 import type { AppLayoutProps } from "./type";
 
@@ -46,8 +47,8 @@ export const AppLayout = (props: AppLayoutProps) => {
   const brand = (collapsed = false) => (
     <Link
       to="/projects"
-      aria-label="DevBench home"
-      title="DevBench"
+      aria-label="HauBench home"
+      title="HauBench"
       className={cn(
         "layout-brand flex items-center gap-3 font-semibold",
         collapsed && "justify-center",
@@ -66,7 +67,7 @@ export const AppLayout = (props: AppLayoutProps) => {
           collapsed ? "sr-only" : "text-base font-semibold tracking-tight"
         }
       >
-        Dev<span className="font-normal">Bench</span>
+        Hau<span className="font-normal">Bench</span>
       </span>
     </Link>
   );
@@ -219,6 +220,26 @@ export const AppLayout = (props: AppLayoutProps) => {
             {t("Settings")}
           </span>
         </Link>
+        <Link
+          to="/releases"
+          aria-label={t("Releases")}
+          title={collapsed ? t("Releases") : undefined}
+          className={cn(
+            "flex items-center gap-3 rounded-md px-3 py-2",
+            collapsed && "justify-center px-0",
+            state.pathname === "/releases"
+              ? "bg-sidebar-accent text-sidebar-accent-foreground"
+              : "text-sidebar-foreground hover:bg-primary/10",
+          )}
+        >
+          <SidebarIcon
+            name="releases"
+            active={state.pathname === "/releases"}
+          />
+          <span className={collapsed ? "sr-only" : undefined}>
+            {t("Releases")}
+          </span>
+        </Link>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button
@@ -332,6 +353,7 @@ export const AppLayout = (props: AppLayoutProps) => {
             <span className="hidden text-xs text-header-muted sm:block">
               {state.cloud.data?.account?.email ?? t("Local mode")}
             </span>
+            <UpdateNotice />
             <MessageCenter />
             <Button
               variant="ghost"

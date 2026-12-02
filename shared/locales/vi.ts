@@ -19,8 +19,8 @@ export const vietnamese: Record<string, string> = {
   "Commit message is required.": "Vui lòng nhập nội dung commit.",
   "No upstream configured for the current branch.":
     "Chưa cấu hình upstream cho branch hiện tại.",
-  "Desktop connection unavailable. Launch DevBench using pnpm dev or the installed application.":
-    "Không kết nối được với ứng dụng desktop. Mở DevBench bằng pnpm dev hoặc ứng dụng đã cài.",
+  "Desktop connection unavailable. Launch HauBench using pnpm dev or the installed application.":
+    "Không kết nối được với ứng dụng desktop. Mở HauBench bằng pnpm dev hoặc ứng dụng đã cài.",
   Notifications: "Thông báo",
   "Command completed": "Lệnh đã hoàn tất",
   "Project folder is unavailable: {0}": "Thư mục project không khả dụng: {0}",
@@ -160,8 +160,8 @@ export const vietnamese: Record<string, string> = {
     "Không tìm thấy project trong bộ cấu hình này.",
   "Your projects, processes and next steps in one place.":
     "Quản lý project, tiến trình và công việc tiếp theo tại một nơi.",
-  "Processes launched by DevBench, grouped by their repository.":
-    "Các tiến trình do DevBench khởi chạy, nhóm theo repository.",
+  "Processes launched by HauBench, grouped by their repository.":
+    "Các tiến trình do HauBench khởi chạy, nhóm theo repository.",
   "One project. All of its repositories and services.":
     "Một project với toàn bộ repository và service liên quan.",
   "Repositories and services working together.":
@@ -346,8 +346,8 @@ export const vietnamese: Record<string, string> = {
     "Branch này chưa theo dõi branch nào trên remote.",
   "Selected: {0}": "Đã chọn: {0}",
   "Staged changes": "Thay đổi đã stage",
-  "Includes files staged outside DevBench.":
-    "Bao gồm cả tệp được stage bên ngoài DevBench.",
+  "Includes files staged outside HauBench.":
+    "Bao gồm cả tệp được stage bên ngoài HauBench.",
   "Stage files before committing.": "Stage tệp trước khi commit.",
   "Commit message": "Nội dung commit",
   "Describe your changes": "Mô tả các thay đổi",
@@ -485,13 +485,13 @@ export const vietnamese: Record<string, string> = {
   "Projects are still running": "Vẫn có project đang chạy",
   "Stop all dashboard processes and quit?":
     "Dừng tất cả tiến trình của Dashboard và thoát?",
-  "Processes started outside DevBench will keep running.":
-    "Các tiến trình khởi chạy bên ngoài DevBench sẽ tiếp tục chạy.",
+  "Processes started outside HauBench will keep running.":
+    "Các tiến trình khởi chạy bên ngoài HauBench sẽ tiếp tục chạy.",
   "Stop All and Quit": "Dừng tất cả và thoát",
   "Could not stop all projects": "Không thể dừng tất cả project",
   "Configuration error": "Lỗi cấu hình",
   "Cloud configuration error": "Lỗi cấu hình đám mây",
-  "DevBench failed to start": "Không thể khởi động DevBench",
+  "HauBench failed to start": "Không thể khởi động HauBench",
   "Process started": "Đã khởi chạy tiến trình",
   "Process stopped": "Đã dừng tiến trình",
   "Already running": "Đang chạy",
@@ -523,8 +523,8 @@ export const vietnamese: Record<string, string> = {
     "Mã hóa thông tin đăng nhập của hệ điều hành không khả dụng. Mở khóa keychain và thử lại.",
   Messages: "Thông báo",
   "Messages, {0} unread": "Thông báo, {0} chưa đọc",
-  "Kept in memory until DevBench closes.":
-    "Chỉ lưu trong bộ nhớ đến khi đóng DevBench.",
+  "Kept in memory until HauBench closes.":
+    "Chỉ lưu trong bộ nhớ đến khi đóng HauBench.",
   "{0} saved messages": "Đang lưu {0} thông báo",
   "Clear all": "Xóa tất cả",
   "No messages yet.": "Chưa có thông báo nào.",
@@ -545,4 +545,45 @@ export const vietnamese: Record<string, string> = {
   "Could not move the item": "Không di chuyển được mục này",
   "Could not open the file": "Không mở được file",
   "Settings action failed": "Thao tác cài đặt thất bại",
+  Releases: "Bản phát hành",
+  "New version available": "Đã có version mới",
+  "Update required": "Bắt buộc cập nhật",
+  "Restart to update": "Khởi động lại để cập nhật",
+  "Downloading update {0}%": "Đang tải bản cập nhật {0}%",
+  "Downloading {0}%": "Đang tải {0}%",
+  "HauBench {0} is available": "Đã có HauBench {0}",
+  View: "Xem",
+  "Current version": "Version hiện tại",
+  "Check for updates": "Kiểm tra cập nhật",
+  "Download and install": "Tải và cài đặt",
+  "Open download page": "Mở trang tải về",
+  "Checking for updates…": "Đang kiểm tra cập nhật…",
+  "You're on the latest version.": "Bạn đang dùng version mới nhất.",
+  "Version {0} is available.": "Đã có version {0}.",
+  "This update is required.": "Bản cập nhật này là bắt buộc.",
+  "Downloading version {0}…": "Đang tải version {0}…",
+  "Version {0} is downloaded. Restart HauBench to install it.": "Đã tải xong version {0}. Khởi động lại HauBench để cài đặt.",
+  "Not checked yet.": "Chưa kiểm tra.",
+  "Last checked {0}": "Kiểm tra lần cuối {0}",
+  "Updates for this build are installed from the download page.": "Bản này được cập nhật bằng cách tải từ trang tải về.",
+  "All versions": "Tất cả version",
+  Current: "Đang dùng",
+  New: "Mới",
+  Required: "Bắt buộc",
+  "View on GitHub": "Xem trên GitHub",
+  "No release notes.": "Không có ghi chú phát hành.",
+  "Could not load releases": "Không tải được danh sách bản phát hành",
+  "Try again": "Thử lại",
+  "See which version you are running and what changed in each release.": "Xem version đang dùng và thay đổi trong từng bản phát hành.",
+  "HauBench {0} is required. Install it to keep using the app.": "Cần cài HauBench {0} để tiếp tục dùng app.",
+  "Quit HauBench": "Thoát HauBench",
+  "Could not check for updates": "Không kiểm tra được cập nhật",
+  "Could not download the update": "Không tải được bản cập nhật",
+  "Could not install the update": "Không cài được bản cập nhật",
+  "Could not open the download page": "Không mở được trang tải về",
+  "Could not quit": "Không thoát được",
+  "GitHub is limiting requests. Try again later.": "GitHub đang giới hạn số yêu cầu. Hãy thử lại sau.",
+  "Updates are installed from the download page.": "Bản cập nhật được cài từ trang tải về.",
+  "The update is not published for this platform yet.": "Bản cập nhật chưa được phát hành cho nền tảng này.",
+  "Download the update before installing it.": "Hãy tải bản cập nhật trước khi cài đặt.",
 };

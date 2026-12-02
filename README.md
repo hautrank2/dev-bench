@@ -1,34 +1,30 @@
-# DevBench
+# HauBench
 
-Desktop dashboard quản lý project có nhiều repo/service, chạy/dừng dev server,
-Git và log, kiểm tra port, sao lưu bộ cấu hình theo máy bằng Google + MongoDB.
+A desktop dashboard for projects made of several repositories/services: run and
+stop dev servers, use Git, read logs, check ports, and back up each machine's
+configuration with Google + MongoDB.
 
 ```text
-Account → Project set theo máy → Project → Repositories / services
-                               OpsDesk → server, client, mobile, broker
+Account → Project set per machine → Project → Repositories / services
+                                    OpsDesk → server, client, mobile, broker
 ```
 
-Mỗi repo có folder, command, URL, Git checkout và process riêng. Project là
-nhóm các repo, không đồng nghĩa với một thư mục Git duy nhất.
-Chi tiết: [mô hình tính năng](docs/product-model.md).
+Each repository has its own folder, command, URL, Git checkout and process. A
+project groups repositories; it is not the same as a single Git folder.
+Details: [product model](docs/product-model.md).
 
-## Tải về
+## Download
 
-Bản cài mới nhất ở trang
-[Releases](https://github.com/hautrank2/dev-bench/releases/latest):
+Download **`HauBench-Setup-<version>.exe`** from the
+[latest release](https://github.com/hautrank2/hau-bench/releases/latest)
+and run it. If SmartScreen appears, click **More info → Run anyway**.
+macOS and details: [download guide](docs/download.md).
 
-- Windows: `DevBench-Setup-<version>.exe`.
-- macOS: `DevBench-<version>-arm64.dmg` (Apple Silicon) hoặc
-  `DevBench-<version>-x64.dmg` (Intel).
+## Releasing
 
-Bản cài chưa ký số: Windows SmartScreen chọn **More info → Run anyway**;
-macOS mở bằng chuột phải → **Open** lần đầu.
-
-## Phát hành
-
-Tag Git là nguồn version. Push tag `vX.Y.Z` chạy
-`.github/workflows/release.yml`: workflow đặt version trong `package.json`
-theo tag, build bản Windows/macOS rồi tạo GitHub Release kèm bản cài.
+The Git tag is the version source. Pushing a `vX.Y.Z` tag runs
+`.github/workflows/release.yml`, which sets the version in `package.json` from
+the tag, builds Windows and macOS installers, and publishes a GitHub Release.
 
 ```powershell
 git tag v1.0.1
@@ -38,219 +34,268 @@ git tag v1.0.1
 git push origin v1.0.1
 ```
 
-## Chạy local
+A release uploads the Windows installer with its `.blockmap` and
+`latest.yml` (read by the in-app updater) and the macOS `.dmg` files.
 
-Cần Node.js 24, pnpm 10.4.1 và Git trên PATH. Trên Windows cài
-[Git for Windows](https://git-scm.com/downloads/win),
-[Node.js](https://nodejs.org/en/download), rồi `npm install -g pnpm@10.4.1`.
-Mỗi repo tự cài dependencies của nó; dashboard không tự install.
+To make a release **required**, edit it on GitHub after the workflow finishes
+and add `[required]` anywhere in the release notes. Apps older than that
+release then show a dialog that only allows updating or quitting.
+
+## Updates
+
+HauBench checks GitHub Releases a few seconds after it starts and every four
+hours. When a newer version exists, the header shows **New version
+available** and a reminder appears once per version. **Releases** in the
+sidebar lists the current version, every published version and its notes.
+
+- Windows: **Download and install** downloads the update in the background;
+  **Restart to update** asks to stop running projects like a normal quit,
+  then installs and reopens HauBench.
+- macOS: the app is not signed, so it cannot replace itself; **Open download
+  page** opens the release to download the new `.dmg`.
+- A required update (`[required]` in the notes of any newer release) shows
+  **Update required** in red and a dialog that cannot be dismissed.
+
+## Running locally
+
+Requires Node.js 24, pnpm 10.4.1 and Git on PATH. On Windows install
+[Git for Windows](https://git-scm.com/downloads/win) and
+[Node.js](https://nodejs.org/en/download), then `npm install -g pnpm@10.4.1`.
+Each managed repository installs its own dependencies; HauBench never does.
 
 ```powershell
 pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Dev mở Electron với Vite ở `127.0.0.1:5173`. Renderer có HMR; thay đổi
-`electron/` hoặc `shared/` thì khởi động lại dev. Không dùng browser thông
-thường thay Electron, vì OS actions và tài khoản đi qua preload/main.
+`pnpm dev` opens Electron with Vite on `127.0.0.1:5173`. The renderer has HMR;
+restart dev after changing `electron/` or `shared/`. Do not use a regular
+browser instead of Electron: OS actions and the account go through
+preload/main.
 
-Đặt URL backend mặc định trong `.env` ở gốc repo:
+Set the default backend URL in `.env` at the repository root:
 
 ```dotenv
 DEV_BENCH_API_ORIGIN=https://your-api.example.com
 ```
 
-File mẫu: `.env.example`. Khởi động lại dev/build sau khi sửa; URL đã Save server
-trong Settings vẫn được ưu tiên. Chỉ đặt URL công khai, không đặt secret backend.
-Xem [hướng dẫn .env](docs/cloud-setup.md#đặt-url-backend-qua-env).
+Template: `.env.example`. Restart dev/build after editing it; a server URL
+saved in Settings still takes priority. Only put a public URL here, never a
+backend secret. See the [.env guide](docs/cloud-setup.md#đặt-url-backend-qua-env).
 
-## Sử dụng
+## Usage
 
-App mặc định **English**. Đổi tại **Settings → Language → Tiếng Việt**;
-giao diện đổi ngay và ghi nhớ lựa chọn khi mở lại. Các từ `project`, `port`,
-`Dashboard`, tên riêng và dữ liệu bạn nhập được giữ nguyên.
+The app starts in **English**. Switch with **Settings → Language → Tiếng
+Việt**; the UI changes immediately and the choice is remembered. The words
+`project`, `port` and `Dashboard`, proper names and your own data are never
+translated.
 
-1. **Add Project**: đặt tên/mô tả, ví dụ OpsDesk.
-2. Mở project, **Add Repository** cho server, client, mobile, broker…
-3. Browse folder, đặt command (`pnpm run dev`), Web URL và startup selection.
-   Nếu lệnh chạy ở thư mục khác root repo, nhập **Working directory (optional)**:
-   `apps/web` (tương đối từ repo) hoặc đường dẫn tuyệt đối. Để trống dùng thư mục
-   repo. Run/Run All dùng thư mục này; Git/Copy Path/Open Terminal vẫn dùng repo.
-   Thư mục chạy phải tồn tại, được lưu khi export/import JSON và cloud backup;
-   dừng repository trước khi thay đổi thư mục chạy.
-4. Run từng repo hoặc **Run project** để chạy tất cả repo con.
-5. **Run All** ở Dashboard/Projects chỉ chạy repo đã chọn Include in Run All;
-   bỏ qua repo đang hoạt động, báo riêng lỗi từng repo.
+1. **Add Project**: give it a name and description, for example OpsDesk.
+2. **Add Repository** for each part: server, client, mobile, broker…
+3. Browse to the folder, set the command (`pnpm run dev`), Web URL and startup
+   selection. If the command runs outside the repository root, fill in
+   **Working directory (optional)**: `apps/web` (relative to the repository) or
+   an absolute path. Leave it blank to use the repository folder. Run/Run All
+   use this folder; Git, Copy Path and Open Terminal keep the repository folder.
+   The folder must exist; it is kept in JSON export/import and cloud backups.
+   Stop the repository before changing it.
+4. Run a single repository, or **Run project** to run all of its repositories.
+5. **Run All** on Projects only runs repositories marked Include in Run All;
+   it skips repositories that are already running and reports each failure
+   separately.
 
-Project list hỗ trợ **Card / Table**, ghi nhớ mode. Sidebar mở rộng Projects
-và từng project để xem repo con. Run/Stop thực hiện ngay trong Projects; Ports
-đối chiếu Web URL local với TCP listener thật và PID; Stats là snapshot
-hiện tại; Utilities kiểm tra Node/pnpm/Git; Hosts chỉ đọc; Config Files mở
-config phổ biến bằng editor mặc định, không liệt kê `.env` thật.
+The Projects page is a table: each project row shows its repositories in a
+subtable, so projects and all their repositories are controlled from one
+screen. The sidebar expands Projects and each project to list its
+repositories. Ports matches local Web URLs with real TCP listeners and PIDs;
+Stats is a current snapshot; Utilities checks Node/pnpm/Git; Hosts is
+read-only; Config Files opens common config files in the default editor and
+never lists real `.env` files.
 
-Trang Processes đã bỏ; URL cũ chuyển về Projects. Bảng Projects, Ports và
-Stats có header cố định khi cuộn, cao tối đa min(65vh, 640px). Bảng repo bên
-trong có vùng cuộn riêng tối đa min(40vh, 320px).
+The Processes page was removed; old URLs redirect to Projects. The Projects,
+Ports and Stats tables keep a sticky header while scrolling, up to
+min(65vh, 640px) tall. Nested repository tables scroll on their own, up to
+min(40vh, 320px).
 
-**Run / Stop** chỉ quản lý cây process dashboard đã khởi chạy. Windows dùng
-taskkill `/T /F`; macOS dùng process group SIGTERM rồi SIGKILL khi cần.
-Process ngoài app không bị dừng. Đóng app có Stop All and Quit / Cancel.
-Running xác nhận process sống, không khẳng định HTTP readiness.
+**Run / Stop** only manages process trees HauBench started. Windows uses
+`taskkill /T /F`; macOS sends SIGTERM to the process group, then SIGKILL if
+needed. Processes outside the app are never stopped. Quitting with live
+processes offers Stop All and Quit / Cancel. Running means the process is
+alive, not that HTTP is ready.
 
-Command và Web URL có thể để trống. Khi cần dùng, app mở Edit Repository tại
-trường tương ứng. URL không thiết lập port cho server: repo/script/env của
-bạn quyết định port thực tế. Cùng một OpsDesk có thể dùng:
+Command and Web URL may be left blank. When an action needs one, the app opens
+Edit Repository at that field. The URL does not set the server port: your
+repository, script or env decides the real port. One OpsDesk could use:
 
 | Repository | Command             | Web URL                 |
 | ---------- | ------------------- | ----------------------- |
 | server     | `pnpm run dev`      | `http://localhost:3003` |
 | client     | `pnpm run dev`      | `http://localhost:3000` |
-| mobile     | command của repo    | có thể trống            |
-| broker     | `docker compose up` | có thể trống            |
+| mobile     | the repo's command  | may be blank            |
+| broker     | `docker compose up` | may be blank            |
 
-Logs có stdout/stderr/lifecycle, 1.500 chunks gần nhất, mỗi chunk tối đa
-32.000 ký tự. Có Follow output và theme độc lập cho in-app output.
+Logs keep stdout, stderr and lifecycle events: the latest 1,500 chunks, each
+up to 32,000 characters. They offer Follow output and their own theme.
 
-## Terminal trong app
+## In-app terminal
 
-Trang repository có tab **Log** và **Terminal**. Terminal là shell tương tác
-thật tại thư mục repo (PowerShell trên Windows, `$SHELL` trên macOS), dùng
-xterm.js và node-pty. Shell được giữ khi đổi tab hoặc trang, lưu 200.000 ký tự
-output gần nhất; **Khởi động lại terminal** đóng shell cũ cùng lệnh đang chạy.
-Copy bằng `Ctrl+C` khi đang bôi đen, paste bằng `Ctrl+V`. Menu **Open Terminal**
-vẫn mở terminal bên ngoài.
+A repository page has **Logs** and **Terminal** tabs. Terminal is a real
+interactive shell in the repository folder (PowerShell on Windows, `$SHELL`
+on macOS), built on xterm.js and node-pty. The shell survives tab and page
+changes and keeps the latest 200,000 characters of output; **Restart
+terminal** closes the old shell and whatever it is running. Copy with `Ctrl+C`
+while text is selected and paste with `Ctrl+V`. The **Open Terminal** menu
+still opens an external terminal.
 
-## Sắp xếp trên sidebar
+## Sidebar ordering
 
-Kéo thả project hoặc repository để đổi thứ tự; thả repo lên tên project khác để
-chuyển sang đó. Chuột phải có **Chuyển lên**, **Chuyển xuống** và **Chuyển sang
-project** cho thao tác bằng bàn phím. Dừng repo trước khi chuyển project.
+Drag and drop projects or repositories to reorder them; drop a repository on
+another project's name to move it there. The right-click menu has **Move Up**,
+**Move Down** and **Move to Project** for keyboard use. Stop a repository
+before moving it to another project.
 
-Menu chuột phải của repository có Run/Stop, Open Web, mở trang remote, Open
-Terminal, Copy Path và nhóm **Git** (Pull Code, Git Commit, Push). Menu của
-project có Run/Stop project và Add Repository. Nút và mục Stop dùng màu đỏ.
+The repository right-click menu has Run/Stop, Open Web, open the remote page,
+Open Terminal, Copy Path and a **Git** submenu (Pull Code, Git Commit, Push).
+The project menu has Run/Stop project and Add Repository. Stop buttons and
+menu items use the destructive (red) color.
 
-## Thông báo
+## Notifications
 
-Kết quả thao tác và lỗi hiện bằng toast ở góc dưới. Lỗi và kết quả có nội dung
-(Pull, Push, Commit, chạy cả project) được lưu lại ở nút chuông trên header: bấm
-từng mục để xem chi tiết, xoá từng mục hoặc **Xóa tất cả**. Danh sách chỉ nằm
-trong bộ nhớ (tối đa 200 mục) và mất khi đóng app.
+Results and errors appear as toasts at the bottom. Errors and results with
+details (Pull, Push, Commit, running a whole project) are kept under the bell
+in the header: click an entry for details, delete entries one by one or
+**Clear all**. The list lives in memory only (up to 200 entries) and is lost
+when the app closes.
 
-## Tự điền Run command và Web URL
+## Run command and Web URL suggestions
 
-Nút **Browse** mở tại thư mục bạn chọn lần trước (nhớ riêng trên máy, giữ sau
-khi mở lại app; thư mục đã xoá thì mở ở mặc định của hệ điều hành).
+**Browse** opens at the folder you chose last time (remembered per machine
+across restarts; if that folder was deleted, the OS default is used).
 
-Chọn hoặc gõ đường dẫn thư mục, form đọc `package.json`, project .NET hoặc file
-Compose để điền **Run command** và **Web URL**. Chỉ điền vào ô trống, ô còn giá
-trị mặc định hoặc ô đã được tự điền trước đó; hãy kiểm tra lại port trước khi lưu.
+After you pick or type a folder, the form reads `package.json`, a .NET project
+or Compose files to fill in **Run command** and **Web URL**. It only fills
+empty fields, fields still holding the default, or fields it filled itself;
+check the port before saving.
 
 ## Git
 
-Menu repo có Copy Path, Open Terminal, Pull Code, Git Commit và Push.
-Repo có remote Git hiện thêm nút **Mở GitHub**, **Mở GitLab** hoặc **Mở trang
-repository** (ưu tiên `origin`; hỗ trợ HTTPS và SSH, không hỗ trợ SSH alias).
-App hiển thị root/branch thực tế, hỗ trợ subproject monorepo; checkout dùng
-chung được khóa để không chạy hai Git mutation đồng thời.
+The repository menu has Copy Path, Open Terminal, Pull Code, Git Commit and
+Push. Repositories with a Git remote also show **Open GitHub**, **Open GitLab**
+or **Open repository** (prefers `origin`; HTTPS and SSH supported, SSH aliases
+are not). The app shows the real root and branch and supports monorepo
+subprojects; a shared checkout is locked so two Git writes never run at once.
 
-- Pull Code: `git pull --ff-only`, không tự stash/merge/rebase.
-- Git Commit: chọn file (hoặc **Select all**) → Stage selected → nhập message →
-  Review staged files → xem toàn bộ Final staged list → Confirm Commit.
-  Unstaged và Staged nằm thành hai cột, mỗi cột có chiều cao tối đa và cuộn
-  riêng; chọn rất nhiều file được `git add` theo nhiều đợt.
-- Ở bước xác nhận có **Confirm Commit** và **Commit and Push** (cần upstream).
-  Push lỗi thì commit vẫn còn; push lại từ menu repository.
-- Trạng thái push cạnh số tệp thay đổi: **Pushed**, số commit chưa push, số
-  commit chậm hơn upstream hoặc **No upstream**. So với lần fetch/pull/push gần
-  nhất; DevBench không tự fetch.
-- File đã stage từ terminal cũng được hiển thị; file chưa stage không bị
-  commit. Staged list đổi bên ngoài thì phải review lại.
-- Stage/commit/hook lỗi giữ message và tải staged list thực tế.
-- Push độc lập với commit, push HEAD đúng upstream remote/ref, không force.
-- Thiếu upstream thì dùng terminal thiết lập
-  `git push --set-upstream <remote> <branch>` theo repo của bạn.
-- Dùng credentials/hooks trên máy, không lưu Git password/token trong app.
+- Pull Code: `git pull --ff-only`; never stashes, merges or rebases.
+- Git Commit: select files (or **Select all**) → Stage selected → enter a
+  message → Review staged files → see the full Final staged list → Confirm
+  Commit. Unstaged and Staged are two columns, each with its own scroll;
+  very large selections are `git add`-ed in batches.
+- The confirmation step offers **Confirm Commit** and **Commit and Push**
+  (needs an upstream). If the push fails, the commit stays; push again from
+  the repository menu.
+- Push status next to the changed-file count: **Pushed**, commits not yet
+  pushed, commits behind upstream, or **No upstream**. It compares with the
+  last fetch/pull/push; HauBench never fetches on its own.
+- Files staged from a terminal are shown too; unstaged files are never
+  committed. If the staged list changes outside the app, review it again.
+- A failed stage, commit or hook keeps your message and reloads the real
+  staged list.
+- Push is separate from commit, pushes HEAD to the right upstream remote/ref,
+  and never forces.
+- Without an upstream, set one in a terminal:
+  `git push --set-upstream <remote> <branch>`.
+- Uses the machine's own credentials and hooks; no Git password or token is
+  stored in the app.
 
-## Theme và Settings
+## Theme and Settings
 
-Logo DevBench dùng biểu tượng terminal riêng, đồng bộ sidebar, favicon và icon
-Windows. SVG gốc tại `src/assets/dev-bench.svg`, PNG/ICO tại `build/`; chạy
-`pnpm icons` để tạo lại sau khi sửa SVG. Xem [brand assets](build/README.md).
+The HauBench logo is a custom terminal mark shared by the sidebar, favicon and
+Windows icon. The source SVG is `src/assets/dev-bench.svg`, PNG/ICO files are
+in `build/`; run `pnpm icons` after editing the SVG. See
+[brand assets](build/README.md).
 
-Phong cách lấy cảm hứng từ VS Code theo ảnh tham chiếu: Dark dùng nền nội dung
-`#282c34`, sidebar/header `#21252b`, viền dịu `#343943`; Light dùng canvas
-`#f7f8fb`, card trắng và chrome xám trung tính. Card có chiều sâu nhẹ;
-bo góc cơ bản 8px
-(cỡ lớn 12px, rất lớn 16px). Giữ primary teal đậm
-`#0f766e` ở Light/Dark, icon Lucide và pattern shadcn/Radix/Tailwind.
-Label luôn nằm phía trên input/select/textarea, không floating label.
-Font giao diện Segoe UI với **Be Vietnam Pro** dự phòng; log dùng
-**JetBrains Mono**. Font dự phòng Latin/Vietnamese đóng gói để dùng offline.
-License font và thư viện terminal trong `docs/licenses/`.
+The look is inspired by VS Code: Dark uses a `#282c34` content area,
+`#21252b` sidebar/header and soft `#343943` borders; Light uses a `#f7f8fb`
+canvas, white cards and neutral gray chrome. Cards have subtle depth; corners
+are 8px (12px large, 16px extra-large). The primary color is deep teal
+`#0f766e` in both modes, with Lucide icons and shadcn/Radix/Tailwind patterns.
+Labels always sit above inputs, selects and textareas; no floating labels.
+The UI font is Segoe UI with a bundled **Be Vietnam Pro** fallback; logs use
+**JetBrains Mono**. Fallback fonts (Latin/Vietnamese) are bundled for offline
+use. Font and terminal library licenses are in `docs/licenses/`.
 
-Settings → Appearance → Interface font: chọn Mặc định hệ thống, Be Vietnam Pro
-hoặc JetBrains Mono. Áp dụng ngay, nhớ sau khi mở lại app và đi kèm export/import
-JSON; log vẫn dùng monospace. Các font đóng gói hoạt động offline. Backup cũ
-hoặc cloud chưa có trường font sẽ giữ lựa chọn hiện tại trên máy khi restore.
+Settings → Appearance → Interface font: System default, Be Vietnam Pro or
+JetBrains Mono. Applies immediately, is remembered, and is included in JSON
+export/import; logs stay monospace. Older or cloud backups without a font
+keep the current local choice on restore.
 
-- Sidebar có một nút ghi theme hiện tại, mở dropdown Light / Dark / System;
-  không còn hai mục Themes và mode riêng. Settings vẫn có appearance tiles.
-- Item sidebar active dùng nền primary, chữ/icon màu background của theme và
-  icon solid; áp dụng cả sidebar đầy đủ, thu gọn và drawer mobile.
-- Sidebar có shadow nhẹ. Bấm repository trong cây project để mở trang riêng
-  với tab Log / Terminal, Run/Stop, Open Web và menu thao tác đúng repository đó.
-  Tải lại URL repo tự mở nhánh project; log chỉ tự cuộn bên trong vùng output.
-- Chữ và icon trên nút primary dùng màu trắng ở cả Light/Dark.
-- Button theo ảnh MUI: contained có shadow, outlined viền primary, text có
-  nền hover nhẹ; giữ primary hiện tại, không tự viết hoa nhãn, giữ bo góc 8px.
-  Phân cấp primary cho hành động chính, outline cho hành động phụ và text
-  cho Hủy/Sửa/điều hướng nhẹ; giữ secondary và các variant trạng thái.
-- Input, textarea và select dùng nền dịu, viền xám mảnh và shadow nhẹ theo
-  ảnh textfield; giữ bo góc 8px, có focus primary và trạng thái lỗi riêng.
-- Card thống kê dùng tông hồng, tím nhạt, mint và kem; số liệu lớn và thanh
-  tỷ lệ lấy từ dữ liệu thật. Card project không có trường ảnh tùy chỉnh.
-- Form Thêm/Sửa project gồm tên và mô tả, không có trường ảnh nền card.
-- Sidebar thu gọn thành dải icon bằng nút Collapse/Expand sidebar, nhớ trạng
-  thái sau mở lại app. Rê chuột lên icon để xem tên; mobile dùng drawer đầy đủ.
-- Logo nằm trong sidebar cao toàn cửa sổ. Header và body thuộc cột nội dung;
-  nút Collapse/Expand sidebar nằm ở đầu header.
-- App: System / Light / Dark; preference blueDark cũ chuyển thành Dark.
-- In-app terminal/log có 4 theme: Tối / Trắng / Dracula / Rose.
-  Tối (Midnight) đứng đầu và là mặc định khi chưa có lựa chọn hợp lệ;
-  lựa chọn đã lưu vẫn được giữ. Lựa chọn cũ “Theo ứng dụng” chuyển về Tối.
-  Backup cloud gửi Dracula dưới tên `app` vì API chưa có giá trị mới.
-- External terminal giữ theme riêng của ứng dụng terminal đó.
-- Settings quản lý project sets, export/import, account và cloud backup.
+- One sidebar button shows the current theme and opens Light / Dark / System.
+  Settings keeps the appearance tiles in sync.
+- The active sidebar item has a light primary tint and a 1px primary border,
+  keeps normal text/icon colors and uses a solid icon; repository dots always
+  show runtime status. Applies to the full, collapsed and mobile sidebar.
+- The sidebar has a soft shadow. Clicking a repository in the project tree
+  opens its own page with Logs / Terminal tabs, Run/Stop, Open Web and that
+  repository's actions. Reloading a repository URL expands its project; logs
+  only scroll inside the output area.
+- Text and icons on primary buttons are white in both modes.
+- Buttons follow an MUI-style reference: contained with shadow, outlined with
+  a primary border, text with a light hover tint; no uppercase labels, 8px
+  corners. Primary for main actions, outline for secondary ones, text for
+  Cancel/Edit/light navigation; secondary and status variants remain.
+- Inputs, textareas and selects use a soft background, a fine gray border and
+  a light shadow, with 8px corners, primary focus and a distinct error state.
+- Stats cards use rose, lilac, mint and sand tones with large real values and
+  ratio bars from real data.
+- The Add/Edit project form has name and description only, no cover image.
+- The sidebar collapses to an icon rail with the Collapse/Expand sidebar
+  button and remembers its state. Hover an icon to see its name; mobile uses
+  a full drawer.
+- The logo sits in the full-height sidebar. Header and body belong to the
+  content column; the Collapse/Expand button is at the start of the header.
+- App modes: System / Light / Dark; the old blueDark preference becomes Dark.
+- The in-app terminal and logs have 4 themes: Dark / White / Dracula / Rose.
+  Dark (Midnight) comes first and is the default when no valid choice is
+  saved; saved choices are kept. The old "Follow app" choice becomes Dark.
+  Cloud backups send Dracula as `app` because the API has no newer value.
+- The in-app terminal cursor can be Line (default), Block or Underline, with
+  optional blinking (on by default). Stored per device.
+- External terminals keep their own theme.
+- Settings manages project sets, export/import, the account and cloud backup.
 
-## Google account và cloud backup
+## Google account and cloud backup
 
-Backend nằm trong repo riêng **dev-bench-server**, dùng ASP.NET Core .NET 10 +
-MongoDB. Repo này chỉ chứa desktop Electron + React; không cần .NET để build
-desktop và không tự khởi động backend. Backend không phụ thuộc source desktop.
+The backend lives in the separate **dev-bench-server** repository (ASP.NET Core
+.NET 10 + MongoDB). This repository only holds the Electron + React desktop
+app; .NET is not needed to build it, and it never starts the backend. The
+backend does not depend on the desktop source.
 
-Xem [hướng dẫn kết nối](docs/cloud-setup.md). Trong Settings → Account & backup,
-nhập origin của backend rồi Continue with Google. Tài khoản được tạo tự động
-ở lần đăng nhập Google đầu tiên. MongoDB URI/client secret chỉ ở backend.
+See the [connection guide](docs/cloud-setup.md). In Settings → Account &
+backup, enter the backend origin, then Continue with Google. The account is
+created on the first Google sign-in. The MongoDB URI and client secret only
+live on the backend.
 
-Mỗi account có nhiều snapshot cấu hình theo máy. Back up current set tạo bản
-mới; restore luôn import thành set mới. Source code vẫn qua Git. Local Export
-JSON / Import JSON và quản lý project không cần tài khoản hoặc backend.
+Each account holds many configuration snapshots per machine. Back up current
+set creates a new snapshot; restoring always imports it as a new set. Source
+code still goes through Git. Local Export JSON / Import JSON and project
+management work without an account or backend.
 
-## Lưu trữ và migration
+## Storage and migration
 
-`%APPDATA%\DevBench\projects.json` trên Windows, Electron userData tương ứng
-trên macOS. Khi mở lần đầu sau đổi tên, app sao chép dữ liệu từ thư mục
-`Dev Bench` cũ sang `DevBench` nếu thư mục mới chưa tồn tại; giữ nguyên bản cũ.
-Workspace schema v3 chứa sets, project groups và repositories.
-Đọc v1/v2 tự migrate, giữ ID repo, lưu bản gốc `projects.json.legacy.bak`.
-Các entry cũ chuyển thành project một repo. Backup schema v2 vẫn import v1.
+`%APPDATA%\HauBench\projects.json` on Windows, the matching Electron userData
+folder on macOS. On the first launch after the rename, the app copies data
+from the old `DevBench` (or older `Dev Bench`) folder to `HauBench` if the new folder does not exist
+yet, leaving the old one untouched. Workspace schema v3 holds sets, project
+groups and repositories. v1/v2 files are migrated automatically, keeping
+repository IDs and saving the original as `projects.json.legacy.bak`. Old
+entries become single-repository projects. Backup schema v2 still imports v1.
 
-JSON ghi tuần tự qua temp + rename; JSON hỏng không bị âm thầm ghi đè. Process
-state không lưu. Google session mã hóa bằng OS safeStorage, gắn API origin;
-không xuất cùng config. Nếu reset máy/keychain, đăng nhập Google lại.
+JSON is written via temp file + rename; a corrupt JSON file is never silently
+overwritten. Process state is not saved. The Google session is encrypted with
+OS safeStorage, tied to the API origin, and never exported with the config.
+After resetting the machine or keychain, sign in with Google again.
 
-## Kiểm thử và đóng gói
+## Testing and packaging
 
 ```powershell
 pnpm typecheck
@@ -260,45 +305,47 @@ pnpm test:cloud-e2e
 pnpm dist:win
 ```
 
-- Vitest/RTL và integration desktop dùng repo/process tạm trong `.test-artifacts/`.
-- Test backend/MongoDB chạy độc lập tại repo `dev-bench-server`.
-- Desktop smoke dùng production renderer/Electron thật, xác nhận project
-  nhiều repo, sidebar, Card/Table, Ports, theme, Git và JSON restore.
-- Cloud smoke kết nối harness .NET ở repo API; xem `docs/cloud-setup.md`.
-  Google identity được giả lập chỉ trong test, không có bypass trong production.
-- Native folder/save/quit dialog được stub lựa chọn trong test. Clipboard,
-  terminal/browser OS và Google credentials thật có bước nghiệm thu thủ công.
-- Windows installer: `release/DevBench-Setup-1.1.0.exe`.
-- Unpacked: `release/win-unpacked/DevBench.exe`.
-- Kiểm tra unpacked bằng
-  `node scripts/smoke-electron.mjs "release/win-unpacked/DevBench.exe"`.
-- Bộ cài chưa ký số. Source backend không được đưa vào desktop package.
+- Vitest/RTL and desktop integration tests use temporary repositories and
+  processes in `.test-artifacts/`.
+- Backend/MongoDB tests run separately in the `dev-bench-server` repository.
+- Desktop smoke tests drive the production renderer in real Electron.
+- Cloud smoke connects to the .NET harness in the API repository; see
+  `docs/cloud-setup.md`. Google identity is faked only in tests; production
+  has no bypass.
+- Native folder/save/quit dialogs are stubbed in tests. Clipboard, OS
+  terminal/browser and real Google credentials have manual acceptance steps.
+- Windows installer: `release/HauBench-Setup-<version>.exe`.
+- Unpacked app: `release/win-unpacked/HauBench.exe`.
+- Smoke-test the unpacked app with
+  `node scripts/smoke-electron.mjs "release/win-unpacked/HauBench.exe"`.
+- Installers are not code-signed. Backend source is never included in the
+  desktop package.
 
 ### macOS
 
-Có adapter Terminal.app, login PATH, process group và `pnpm dist:mac`
-(DMG/ZIP Apple Silicon + Intel). Workflow `.github/workflows/macos.yml` dùng
-macOS runner. Chưa chạy trên Mac thật hoặc phát hành DMG trong môi trường
-Windows này; cần nghiệm thu terminal/PATH/stop tree, build và signing trên Mac.
-Hướng dẫn theo [electron-builder](https://www.electron.build/v26/docs/features/multi-platform-build/).
+There are adapters for Terminal.app, the login PATH and process groups, plus
+`pnpm dist:mac` (DMG/ZIP for Apple Silicon + Intel). Releases build macOS on
+a GitHub macOS runner, and `.github/workflows/macos.yml` validates each push
+to `main`. It has not been tested on a real Mac yet: terminal/PATH/stop tree,
+build and signing still need acceptance on a Mac. See
+[electron-builder](https://www.electron.build/v26/docs/features/multi-platform-build/).
 
-Kết quả tách backend .NET: [verification-repo-split.md](docs/verification-repo-split.md).
+Backend split results: [verification-repo-split.md](docs/verification-repo-split.md).
+Current verification results: [verification.md](docs/verification.md).
 
-Kết quả theme VS Code hiện tại: [verification.md](docs/verification.md).
-Kết quả giao diện bản 1.1.3 trước đó: [verification-1.1.3.md](docs/verification-1.1.3.md).
+## Troubleshooting
 
-## Xử lý lỗi nhanh
+| Problem                          | Fix                                                        |
+| -------------------------------- | ---------------------------------------------------------- |
+| Git/pnpm missing                 | Check PATH in Utilities; install the tool, reopen the app  |
+| Folder missing after restore     | Edit Repository and Browse to the folder again             |
+| Failed / command exit code       | Read Logs; check the repository's command and dependencies |
+| EADDRINUSE / Port Conflict       | Check Ports/PID; stop the outside process yourself         |
+| Pull diverged / local changes    | Resolve history or changes in a terminal                   |
+| Google redirect_uri_mismatch     | Check the OAuth Web client and callback URI origin         |
+| Session expired                  | Sign in with Google again; other machines stay signed in   |
+| Backup API unreachable           | Check backend/HTTPS/network; local features still work     |
 
-| Lỗi                              | Cách xử lý                                             |
-| -------------------------------- | ------------------------------------------------------ |
-| Thiếu Git/pnpm                   | Utilities kiểm tra PATH; cài tool, mở terminal/app mới |
-| Folder không tồn tại sau restore | Edit Repository, Browse lại folder                     |
-| Failed / command exit code       | Xem Logs, kiểm tra command/dependencies của repo       |
-| EADDRINUSE / Port Conflict       | Xem Ports/PID; tự xử lý process ngoài app nếu cần      |
-| Pull diverged / local changes    | Xử lý history/thay đổi trong terminal                  |
-| Google redirect_uri_mismatch     | Kiểm tra OAuth Web client và callback URI đúng origin  |
-| Session expired                  | Đăng nhập Google lại; máy khác không bị đăng xuất      |
-| Backup API không kết nối được    | Kiểm tra backend/HTTPS/network; local vẫn dùng được    |
-
-Quy tắc được điều chỉnh từ OpsDesk Client và front-end-origin tại
-`CLAUDE.md`, `.claude/rules` và `docs/rules`. Không sửa hai repo tham chiếu.
+Rules are adapted from OpsDesk Client and front-end-origin in `CLAUDE.md`,
+`.claude/rules` and `docs/rules`. The two reference repositories are not
+modified.

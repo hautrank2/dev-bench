@@ -1,4 +1,4 @@
-# Global rules — DevBench
+# Global rules — HauBench
 
 Read root CLAUDE.md and docs/rules conventions before coding.
 Root owns stack, structure, verification and project-specific exceptions.

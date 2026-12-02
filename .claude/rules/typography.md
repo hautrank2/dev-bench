@@ -1,4 +1,4 @@
-# Typography — DevBench
+# Typography — HauBench
 
 src/typoset.css defines element typography inside @layer base.
 Tags choose semantics; utilities only override a deliberate exception.

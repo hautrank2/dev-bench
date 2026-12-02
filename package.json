@@ -1,9 +1,9 @@
 {
-  "name": "dev-bench",
+  "name": "hau-bench",
   "version": "1.0.0",
   "private": true,
   "description": "Local development workspaces with per-machine configuration backups",
-  "author": "DevBench",
+  "author": "HauBench",
   "license": "UNLICENSED",
   "type": "module",
   "main": "dist-electron/main.cjs",
@@ -33,6 +33,7 @@
     "@xterm/xterm": "6.0.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "electron-updater": "^6.8.11",
     "lucide-react": "^0.468.0",
     "node-pty": "1.1.0",
     "radix-ui": "^1.4.3",
@@ -72,7 +73,7 @@
   },
   "build": {
     "appId": "com.devbench.desktop",
-    "productName": "DevBench",
+    "productName": "HauBench",
     "directories": {
       "output": "release"
     },
@@ -102,11 +103,18 @@
       "uninstallerIcon": "build/icon.ico",
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
-      "artifactName": "DevBench-Setup-${version}.${ext}"
+      "artifactName": "HauBench-Setup-${version}.${ext}"
     },
     "mac": {
-      "artifactName": "DevBench-${version}-${arch}.${ext}",
+      "artifactName": "HauBench-${version}-${arch}.${ext}",
       "category": "public.app-category.developer-tools"
-    }
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "hautrank2",
+        "repo": "hau-bench"
+      }
+    ]
   }
 }

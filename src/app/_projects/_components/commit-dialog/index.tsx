@@ -168,7 +168,7 @@ export const CommitForm = (props: CommitFormProps) => {
                     </h4>
                   </div>
                   <p className="text-xs text-muted-foreground">
-                    {t("Includes files staged outside DevBench.")}
+                    {t("Includes files staged outside HauBench.")}
                   </p>
                 </div>
                 <div className={listClass} tabIndex={0}>

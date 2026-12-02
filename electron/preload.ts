@@ -2,6 +2,7 @@ import { contextBridge, ipcRenderer } from "electron";
 
 import type { DesktopApi } from "../shared/contracts";
 import type { ShellEvent } from "../shared/terminal";
+import type { UpdateStatus } from "../shared/updates";
 
 const api: DesktopApi = {
   setLanguage: (language) => ipcRenderer.invoke("settings:language", language),
@@ -61,6 +62,18 @@ const api: DesktopApi = {
   commit: (request) => ipcRenderer.invoke("git:commit", request),
   pull: (id) => ipcRenderer.invoke("git:pull", id),
   push: (id) => ipcRenderer.invoke("git:push", id),
+  updateStatus: () => ipcRenderer.invoke("updates:status"),
+  checkUpdates: () => ipcRenderer.invoke("updates:check"),
+  releases: () => ipcRenderer.invoke("updates:releases"),
+  downloadUpdate: () => ipcRenderer.invoke("updates:download"),
+  installUpdate: () => ipcRenderer.invoke("updates:install"),
+  openRelease: (version) => ipcRenderer.invoke("updates:open", version),
+  quitApp: () => ipcRenderer.invoke("app:quit"),
+  onUpdateStatus: (callback) => {
+    const listener = (_event: unknown, value: UpdateStatus) => callback(value);
+    ipcRenderer.on("updates:changed", listener);
+    return () => ipcRenderer.removeListener("updates:changed", listener);
+  },
   onChanged: (callback) => {
     const listener = () => callback();
     ipcRenderer.on("dashboard:changed", listener);

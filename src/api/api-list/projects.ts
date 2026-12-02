@@ -18,7 +18,7 @@ export const bridge = (): DesktopApi => {
   const api = (window as unknown as { desktop?: DesktopApi }).desktop;
   if (!api)
     throw new Error(
-      "Desktop connection unavailable. Launch DevBench using pnpm dev or the installed application.",
+      "Desktop connection unavailable. Launch HauBench using pnpm dev or the installed application.",
     );
   return api;
 };

@@ -1,4 +1,4 @@
-# Theme — DevBench
+# Theme — HauBench
 
 Tokens in src/index.css. Reference: the user's VS Code screenshot — charcoal
 content (#282c34), darker sidebar/header (#21252b), borders #343943 in Dark.
