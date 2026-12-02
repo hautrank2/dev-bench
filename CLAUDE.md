@@ -129,8 +129,12 @@ communication and delivery documentation are Vietnamese.
   never persisted, so closing the app empties it. Dialogs, forms, Logs and
   Terminal keep their own inline errors.
 - Sidebar: expandable Projects (/ redirects to /projects), Ports, Stats,
-  Utilities, read-only Hosts, Config Files, Settings. Project list has saved
-  Card/Table modes. Only expose implemented navigation, no placeholder tools.
+  Utilities, read-only Hosts, Config Files, Settings. Project list is a table
+  with each project's repositories in a subtable. Only expose implemented
+  navigation, no placeholder tools.
+- Releases: the Git tag vX.Y.Z is the version source. Pushing the tag runs
+  .github/workflows/release.yml, which sets package.json to the tag and
+  publishes Windows/macOS installers to a GitHub Release.
   The removed Processes URL redirects to Projects for old links. Tables use
   .table-scroll with a sticky opaque header and max-height min(65vh, 640px);
   nested repository tables use min(40vh, 320px) and their own sticky header.

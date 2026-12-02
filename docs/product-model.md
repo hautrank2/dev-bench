@@ -28,8 +28,7 @@ Tên repo nên mô tả vai trò: server, client, mobile, broker.
 
 | Mục                  | Hành vi                                                                                                   |
 | -------------------- | --------------------------------------------------------------------------------------------------------- |
-| Dashboard            | Tổng project/repo/process, nhóm startup, project cards và hoạt động repo                                  |
-| Projects             | Card/Table, tìm kiếm, thêm/sửa tên và mô tả project                                                       |
+| Projects             | Bảng project kèm subtable repo, điều khiển project và repo, tìm kiếm, thêm/sửa tên và mô tả               |
 | Project detail       | Repo/service con, thêm/sửa repo, Run project, Stop project                                                |
 | Sidebar project tree | Expand/collapse Projects và từng project để thấy repo con                                                 |
 | Ports                | Cổng từ Web URL localhost + TCP listener thật; gán theo cây PID, lọc project/repo, tùy chọn xem unmanaged |

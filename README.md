@@ -1,4 +1,4 @@
-# DevBench 1.1
+# DevBench
 
 Desktop dashboard quản lý project có nhiều repo/service, chạy/dừng dev server,
 Git và log, kiểm tra port, sao lưu bộ cấu hình theo máy bằng Google + MongoDB.
@@ -11,6 +11,32 @@ Account → Project set theo máy → Project → Repositories / services
 Mỗi repo có folder, command, URL, Git checkout và process riêng. Project là
 nhóm các repo, không đồng nghĩa với một thư mục Git duy nhất.
 Chi tiết: [mô hình tính năng](docs/product-model.md).
+
+## Tải về
+
+Bản cài mới nhất ở trang
+[Releases](https://github.com/hautrank2/dev-bench/releases/latest):
+
+- Windows: `DevBench-Setup-<version>.exe`.
+- macOS: `DevBench-<version>-arm64.dmg` (Apple Silicon) hoặc
+  `DevBench-<version>-x64.dmg` (Intel).
+
+Bản cài chưa ký số: Windows SmartScreen chọn **More info → Run anyway**;
+macOS mở bằng chuột phải → **Open** lần đầu.
+
+## Phát hành
+
+Tag Git là nguồn version. Push tag `vX.Y.Z` chạy
+`.github/workflows/release.yml`: workflow đặt version trong `package.json`
+theo tag, build bản Windows/macOS rồi tạo GitHub Release kèm bản cài.
+
+```powershell
+git tag v1.0.1
+```
+
+```powershell
+git push origin v1.0.1
+```
 
 ## Chạy local
 

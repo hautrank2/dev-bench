@@ -1,4 +1,5 @@
-import { mkdir, rename, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, rename, writeFile } from "node:fs/promises";
+import os from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 
@@ -297,7 +298,8 @@ describe("Git against isolated real checkouts", () => {
   });
 
   it("disables Git cleanly for a non-repo", async () => {
-    const folder = await fixture("no-git");
+    // Outside this checkout, so Git cannot find a parent repository.
+    const folder = await mkdtemp(path.join(os.tmpdir(), "dev-bench-no-git-"));
     expect(
       (await new GitService().summary(projectAt(folder))).reason,
     ).toContain("not in a Git repository");
