@@ -70,6 +70,11 @@ export const vietnamese: Record<string, string> = {
   "Choose your preferred language. Changes apply immediately.":
     "Chọn ngôn ngữ bạn muốn dùng. Thay đổi được áp dụng ngay.",
   "Language is saved on this device.": "Ngôn ngữ được lưu trên thiết bị này.",
+  Startup: "Khởi động",
+  "Available in the installed app.": "Chỉ có trong app đã cài đặt.",
+  "Open HauBench when you sign in to this computer.":
+    "Mở HauBench khi bạn đăng nhập vào máy này.",
+  "Open at login": "Mở cùng hệ thống",
   Settings: "Cài đặt",
   Projects: "project",
   Project: "project",
@@ -562,10 +567,12 @@ export const vietnamese: Record<string, string> = {
   "Version {0} is available.": "Đã có version {0}.",
   "This update is required.": "Bản cập nhật này là bắt buộc.",
   "Downloading version {0}…": "Đang tải version {0}…",
-  "Version {0} is downloaded. Restart HauBench to install it.": "Đã tải xong version {0}. Khởi động lại HauBench để cài đặt.",
+  "Version {0} is downloaded. Restart HauBench to install it.":
+    "Đã tải xong version {0}. Khởi động lại HauBench để cài đặt.",
   "Not checked yet.": "Chưa kiểm tra.",
   "Last checked {0}": "Kiểm tra lần cuối {0}",
-  "Updates for this build are installed from the download page.": "Bản này được cập nhật bằng cách tải từ trang tải về.",
+  "Updates for this build are installed from the download page.":
+    "Bản này được cập nhật bằng cách tải từ trang tải về.",
   "All versions": "Tất cả version",
   Current: "Đang dùng",
   New: "Mới",
@@ -574,16 +581,22 @@ export const vietnamese: Record<string, string> = {
   "No release notes.": "Không có ghi chú phát hành.",
   "Could not load releases": "Không tải được danh sách bản phát hành",
   "Try again": "Thử lại",
-  "See which version you are running and what changed in each release.": "Xem version đang dùng và thay đổi trong từng bản phát hành.",
-  "HauBench {0} is required. Install it to keep using the app.": "Cần cài HauBench {0} để tiếp tục dùng app.",
+  "See which version you are running and what changed in each release.":
+    "Xem version đang dùng và thay đổi trong từng bản phát hành.",
+  "HauBench {0} is required. Install it to keep using the app.":
+    "Cần cài HauBench {0} để tiếp tục dùng app.",
   "Quit HauBench": "Thoát HauBench",
   "Could not check for updates": "Không kiểm tra được cập nhật",
   "Could not download the update": "Không tải được bản cập nhật",
   "Could not install the update": "Không cài được bản cập nhật",
   "Could not open the download page": "Không mở được trang tải về",
   "Could not quit": "Không thoát được",
-  "GitHub is limiting requests. Try again later.": "GitHub đang giới hạn số yêu cầu. Hãy thử lại sau.",
-  "Updates are installed from the download page.": "Bản cập nhật được cài từ trang tải về.",
-  "The update is not published for this platform yet.": "Bản cập nhật chưa được phát hành cho nền tảng này.",
-  "Download the update before installing it.": "Hãy tải bản cập nhật trước khi cài đặt.",
+  "GitHub is limiting requests. Try again later.":
+    "GitHub đang giới hạn số yêu cầu. Hãy thử lại sau.",
+  "Updates are installed from the download page.":
+    "Bản cập nhật được cài từ trang tải về.",
+  "The update is not published for this platform yet.":
+    "Bản cập nhật chưa được phát hành cho nền tảng này.",
+  "Download the update before installing it.":
+    "Hãy tải bản cập nhật trước khi cài đặt.",
 };

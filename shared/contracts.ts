@@ -153,7 +153,11 @@ export type BatchResult = {
 };
 export type Result<T> = { ok: true; data: T } | { ok: false; error: string };
 
+export type StartupStatus = { supported: boolean; openAtLogin: boolean };
+
 export type DesktopApi = {
+  startupStatus: () => Promise<Result<StartupStatus>>;
+  setOpenAtLogin: (enabled: boolean) => Promise<Result<StartupStatus>>;
   setLanguage: (language: import("./i18n").Language) => Promise<Result<void>>;
   saveGroup: (input: SaveGroup) => Promise<Result<ProjectGroup>>;
   moveGroup: (input: MoveGroup) => Promise<Result<void>>;

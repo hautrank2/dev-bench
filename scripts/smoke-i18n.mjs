@@ -110,6 +110,7 @@ try {
     await page.getByRole("heading", { name: heading, exact: true }).waitFor();
   }
   await page.getByRole("button", { name: "Mở cài đặt", exact: true }).click();
+  await page.getByRole("tab", { name: "Giao diện", exact: true }).click();
   await page
     .getByRole("button", { name: "Giao diện Tối", exact: true })
     .click();

@@ -510,6 +510,7 @@ try {
   );
   await page.getByRole("button", { name: "Open settings" }).click();
   await page.getByRole("heading", { name: "Settings", exact: true }).waitFor();
+  await page.getByRole("tab", { name: "Appearance", exact: true }).click();
   await page
     .getByRole("button", { name: "Dark appearance", exact: true })
     .click();
@@ -517,6 +518,7 @@ try {
     document.documentElement.classList.contains("dark"),
   );
   await assertActiveSidebar(page, "Settings");
+  await page.getByRole("tab", { name: "Terminal", exact: true }).click();
   assert.equal(
     await page.locator(".settings-terminal [aria-pressed]").count(),
     4,
@@ -533,17 +535,20 @@ try {
       .evaluate((element) => getComputedStyle(element).backgroundColor),
     "rgb(16, 20, 30)",
   );
+  await page.getByRole("tab", { name: "Appearance", exact: true }).click();
   assert.equal(
     await page
       .locator(".settings-type-preview")
       .evaluate((element) => getComputedStyle(element).borderTopLeftRadius),
     "8px",
   );
+  await page.getByRole("tab", { name: "Terminal", exact: true }).click();
   await page.locator(".settings-terminal-preview").scrollIntoViewIfNeeded();
   await page.screenshot({
     path: path.join(root, "terminal-default-dark.png"),
     fullPage: true,
   });
+  await page.getByRole("tab", { name: "Appearance", exact: true }).click();
   for (const [label, expected] of [
     ["Be Vietnam Pro", "Be Vietnam Pro"],
     ["JetBrains Mono", "JetBrains Mono"],
@@ -567,6 +572,7 @@ try {
         getComputedStyle(element).fontFamily.includes("Be Vietnam Pro"),
       ),
   );
+  await page.getByRole("tab", { name: "Terminal", exact: true }).click();
   assert(
     await page
       .locator("[data-terminal-theme] pre")
@@ -578,6 +584,7 @@ try {
   report.push(
     "Font selector applies all three choices immediately and keeps terminal output monospace.",
   );
+  await page.getByRole("tab", { name: "Appearance", exact: true }).click();
   await page
     .locator("#settings-appearance")
     .evaluate((element) => element.scrollIntoView({ block: "start" }));
@@ -585,6 +592,7 @@ try {
     path: path.join(root, "font-selector-dark.png"),
     fullPage: true,
   });
+  await page.getByRole("tab", { name: "Terminal", exact: true }).click();
   await page
     .getByRole("button", { name: "Rose terminal theme", exact: true })
     .click();
@@ -610,6 +618,7 @@ try {
     path: path.join(root, "settings-dark.png"),
     fullPage: true,
   });
+  await page.getByRole("tab", { name: "Appearance", exact: true }).click();
   await page
     .getByRole("button", { name: "Light appearance", exact: true })
     .click();
@@ -961,6 +970,7 @@ try {
   await application.evaluate(({ dialog }, filePath) => {
     dialog.showSaveDialog = async () => ({ canceled: false, filePath });
   }, exported);
+  await page.getByRole("tab", { name: "Project sets", exact: true }).click();
   await page.getByRole("button", { name: "Export JSON", exact: true }).click();
   await wait(async () => {
     try {
@@ -974,12 +984,14 @@ try {
   assert.equal(exportedSet.appearance.terminalTheme, "rose");
   assert.equal(exportedSet.appearance.fontFamily, "be-vietnam-pro");
   assert.equal("coverImage" in exportedSet.set.projects[0], false);
+  await page.getByRole("tab", { name: "Appearance", exact: true }).click();
   await page
     .getByRole("combobox", { name: "Interface font", exact: true })
     .click();
   await page
     .getByRole("option", { name: "System default", exact: true })
     .click();
+  await page.getByRole("tab", { name: "Project sets", exact: true }).click();
   await page.getByLabel("Set name", { exact: true }).fill("Personal Mac");
   await page.getByRole("button", { name: "Create set", exact: true }).click();
   await wait(async () => {

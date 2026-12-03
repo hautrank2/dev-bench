@@ -232,13 +232,31 @@ export const AppLayout = (props: AppLayoutProps) => {
               : "text-sidebar-foreground hover:bg-primary/10",
           )}
         >
-          <SidebarIcon
-            name="releases"
-            active={state.pathname === "/releases"}
-          />
+          <span className="relative flex">
+            <SidebarIcon
+              name="releases"
+              active={state.pathname === "/releases"}
+            />
+            {collapsed && state.hasUpdate && (
+              <span
+                aria-hidden="true"
+                className="absolute -right-1 -top-1 size-2 rounded-full bg-primary"
+              />
+            )}
+          </span>
           <span className={collapsed ? "sr-only" : undefined}>
             {t("Releases")}
           </span>
+          {state.hasUpdate && (
+            <span
+              className={cn(
+                "ml-auto rounded-full bg-primary px-2 py-0.5 text-xs font-medium leading-none text-primary-foreground",
+                collapsed && "sr-only",
+              )}
+            >
+              {t("New")}
+            </span>
+          )}
         </Link>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
@@ -292,6 +310,17 @@ export const AppLayout = (props: AppLayoutProps) => {
             </DropdownMenuRadioGroup>
           </DropdownMenuContent>
         </DropdownMenu>
+        {state.version && (
+          <p
+            title={`${t("Current version")}: ${state.version}`}
+            className={cn(
+              "layout-app-version px-3 pt-1 text-xs text-muted-foreground",
+              collapsed && "px-0 text-center",
+            )}
+          >
+            v{state.version}
+          </p>
+        )}
       </div>
     </nav>
   );

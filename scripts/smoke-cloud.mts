@@ -74,6 +74,9 @@ try {
   }, root);
   assert(added.ok);
   await window.getByRole("button", { name: "Open settings" }).click();
+  await window
+    .getByRole("tab", { name: "Account & backup", exact: true })
+    .click();
   await window.getByLabel("Backup server URL", { exact: true }).fill(origin);
   await window
     .getByRole("button", { name: "Save server", exact: true })
@@ -104,11 +107,18 @@ try {
   window = await start();
   await window.getByRole("button", { name: "Open settings" }).click();
   await window
+    .getByRole("tab", { name: "Account & backup", exact: true })
+    .click();
+  await window
     .locator("#settings-account")
     .getByText("cloud-alice@gmail.com", { exact: true })
     .waitFor();
+  await window.getByRole("tab", { name: "Project sets", exact: true }).click();
   await window.getByLabel("Set name", { exact: true }).fill("After reset");
   await window.getByRole("button", { name: "Create set", exact: true }).click();
+  await window
+    .getByRole("tab", { name: "Account & backup", exact: true })
+    .click();
   await window
     .getByRole("button", { name: "Preview restore", exact: true })
     .click();

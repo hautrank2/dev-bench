@@ -7,6 +7,7 @@ import type { ProjectInput, SaveProjects } from "@shared/contracts";
 import { themeSchema, type SaveGroup } from "@shared/workspace";
 import { projectsApi } from "~/api/api-list/projects";
 import { useActionNotify } from "~/hooks/useActionNotify";
+import { useUpdates } from "~/hooks/useUpdates";
 import { useLocale } from "~/providers/locale/context";
 import { useTheme } from "~/providers/theme/context";
 import { isRepositoryActive } from "~/utils/repository";
@@ -36,6 +37,7 @@ export const useAppLayout = (_props: UseAppLayoutProps) => {
   });
   const theme = useTheme();
   const report = useActionNotify();
+  const updates = useUpdates();
   // Report a load failure once, not on every five second reload.
   const loadError = workspace.error?.message ?? repositories.error?.message;
   const loaded = workspace.isSuccess && repositories.isSuccess;
@@ -145,6 +147,8 @@ export const useAppLayout = (_props: UseAppLayoutProps) => {
     collapsed,
     toggleCollapsed: () => setCollapsed((current) => !current),
     pathname,
+    version: updates.status?.current,
+    hasUpdate: Boolean(updates.status?.latest),
     projectsOpen,
     setProjectsOpen,
     expanded,

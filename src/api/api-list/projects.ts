@@ -28,6 +28,9 @@ export const unwrap = async <T>(promise: Promise<Result<T>>) => {
   return result.data;
 };
 export const projectsApi = {
+  startupStatus: () => unwrap(bridge().startupStatus()),
+  setOpenAtLogin: (enabled: boolean) =>
+    unwrap(bridge().setOpenAtLogin(enabled)),
   setLanguage: (language: import("@shared/i18n").Language) =>
     unwrap(bridge().setLanguage(language)),
   saveGroup: (input: SaveGroup) => unwrap(bridge().saveGroup(input)),

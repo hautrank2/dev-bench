@@ -6,6 +6,10 @@ import { defineConfig } from "vite";
 export default defineConfig({
   base: "./",
   plugins: [react(), tailwindcss()],
+  optimizeDeps: {
+    // Packaged releases and test artifacts can contain unrelated HTML files.
+    entries: ["index.html"],
+  },
   resolve: {
     alias: {
       "~": fileURLToPath(new URL("./src", import.meta.url)),

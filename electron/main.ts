@@ -158,7 +158,22 @@ const handle = <S extends z.ZodType, T>(
   );
 };
 
+/** Opening at login only makes sense for the installed app, not the dev Electron binary. */
+const startupStatus = () => ({
+  supported: app.isPackaged && process.platform !== "linux",
+  openAtLogin: app.isPackaged && app.getLoginItemSettings().openAtLogin,
+});
+
 const registerActions = () => {
+  handle("settings:startup", z.undefined(), startupStatus);
+  handle("settings:set-startup", z.boolean(), (openAtLogin) => {
+    if (!startupStatus().supported)
+      throw new Error(
+        "Opening at login is only available in the installed app.",
+      );
+    app.setLoginItemSettings({ openAtLogin });
+    return startupStatus();
+  });
   handle("settings:language", z.enum(["en", "vi"]), (language) =>
     locale.setLanguage(language),
   );
@@ -545,6 +560,9 @@ const requestQuit = async (finish = () => app.quit()) => {
 // Isolate automated app runs from the user's normal saved projects.
 if (process.env.DEV_BENCH_TEST_USER_DATA) {
   app.setPath("userData", process.env.DEV_BENCH_TEST_USER_DATA);
+} else if (devUrl) {
+  // Keep development sessions and their instance lock separate from the installed app.
+  app.setPath("userData", path.join(app.getPath("appData"), "HauBench Dev"));
 } else {
   const directory = path.join(app.getPath("appData"), "HauBench");
   // Preserve projects, cloud sessions and UI preferences from earlier names.

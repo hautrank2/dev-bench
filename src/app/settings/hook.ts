@@ -10,7 +10,12 @@ import { useActionNotify } from "~/hooks/useActionNotify";
 import { useLocale } from "~/providers/locale/context";
 import { useTheme } from "~/providers/theme/context";
 
-import { serverFormSchema, setFormSchema, type UseSettingsProps } from "./type";
+import {
+  serverFormSchema,
+  setFormSchema,
+  type SettingsTab,
+  type UseSettingsProps,
+} from "./type";
 
 export const useSettings = (_props: UseSettingsProps) => {
   const { t } = useLocale();
@@ -22,7 +27,7 @@ export const useSettings = (_props: UseSettingsProps) => {
   const [error, setError] = useState("");
   const [preview, setPreview] = useState<ImportPreview | null>(null);
   const [restoreAppearance, setRestoreAppearance] = useState(false);
-  const [section, setSection] = useState("language");
+  const [tab, setTab] = useState<SettingsTab>("language");
   const workspace = useQuery({
     queryKey: ["workspace"],
     queryFn: projectsApi.workspace,
@@ -31,6 +36,10 @@ export const useSettings = (_props: UseSettingsProps) => {
     queryKey: ["cloud-status"],
     queryFn: projectsApi.cloudStatus,
     refetchInterval: (query) => (query.state.data?.signingIn ? 1500 : false),
+  });
+  const startup = useQuery({
+    queryKey: ["startup"],
+    queryFn: projectsApi.startupStatus,
   });
   const backups = useQuery({
     queryKey: ["backups", cloud.data?.apiUrl, cloud.data?.account?.id],
@@ -91,6 +100,13 @@ export const useSettings = (_props: UseSettingsProps) => {
       await refresh();
     }
   };
+  const setOpenAtLogin = (enabled: boolean) =>
+    perform("startup", async () => {
+      client.setQueryData(
+        ["startup"],
+        await projectsApi.setOpenAtLogin(enabled),
+      );
+    });
   const saveServer = serverForm.handleSubmit(async ({ apiUrl }) => {
     await perform(
       "server",
@@ -168,13 +184,10 @@ export const useSettings = (_props: UseSettingsProps) => {
     importFile,
     restore,
     confirmImport,
-    section,
-    scrollTo: (id: string) => {
-      setSection(id);
-      document
-        .getElementById(`settings-${id}`)
-        ?.scrollIntoView({ block: "start", behavior: "smooth" });
-    },
+    tab,
+    setTab,
+    startup: startup.data,
+    setOpenAtLogin,
     exportFile: () =>
       perform("export", async () => {
         const file = await projectsApi.exportSet(appearance);

@@ -25,7 +25,7 @@ export const UpdateNotice = (props: UpdateNoticeProps) => {
     <>
       <Button
         size="sm"
-        variant={status.required ? "destructive" : "primary"}
+        variant={status.required ? "destructive" : "ghost-primary"}
         onClick={state.openReleases}
         className="layout-update-notice"
         title={t("HauBench {0} is available", { 0: state.latest.version })}

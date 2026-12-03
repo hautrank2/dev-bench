@@ -548,3 +548,9 @@ Chưa bấm Stop với py-server trong app thật.
 Open in VS Code (menu ⋯ của repo và menu chuột phải trên cây) mở `Code.exe`
 trực tiếp, không qua `code.cmd`. Đã kiểm tra `Code.exe` có ở
 `%LOCALAPPDATA%\Programs\Microsoft VS Code`; chưa bấm thử trong app, chưa thử macOS.
+
+## Settings dạng tab (2026-12-02, Windows)
+
+- `pnpm typecheck`, `pnpm test` (103/103) và `pnpm build` đạt.
+- Chạy Electron bản build: mở Settings, chuyển đủ 5 tab; ở cửa sổ 760x600 không tràn ngang.
+- `pnpm test:i18n-e2e` và `scripts/smoke-electron.mjs` dừng ngay lúc khởi động (chờ heading Dashboard), trước khi tới Settings. Các bước bấm tab mới thêm trong smoke script chưa được chạy; smoke cloud chưa chạy.

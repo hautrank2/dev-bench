@@ -6,6 +6,9 @@ import type { UpdateStatus } from "../shared/updates";
 
 const api: DesktopApi = {
   setLanguage: (language) => ipcRenderer.invoke("settings:language", language),
+  startupStatus: () => ipcRenderer.invoke("settings:startup"),
+  setOpenAtLogin: (enabled) =>
+    ipcRenderer.invoke("settings:set-startup", enabled),
   saveGroup: (input) => ipcRenderer.invoke("groups:save", input),
   moveGroup: (input) => ipcRenderer.invoke("groups:move", input),
   moveRepository: (input) => ipcRenderer.invoke("projects:move", input),

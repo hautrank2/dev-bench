@@ -73,6 +73,10 @@ restart dev after changing `electron/` or `shared/`. Do not use a regular
 browser instead of Electron: OS actions and the account go through
 preload/main.
 
+Development uses a separate `HauBench Dev` user data directory (on Windows,
+`%APPDATA%\HauBench Dev`), so it can run alongside the installed app without
+sharing its instance lock, saved projects or account session.
+
 Set the default backend URL in `.env` at the repository root:
 
 ```dotenv
