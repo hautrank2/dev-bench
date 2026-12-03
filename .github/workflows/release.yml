@@ -1,5 +1,6 @@
 name: Release
-# Push a tag such as v0.2.2 to build the installers and publish a GitHub Release.
+# Add a "## vX.Y.Z" section to CHANGELOG.md, then push the tag: this builds the
+# installers and publishes a GitHub Release whose notes are that section.
 # The tag is the version source: package.json is set from it before building.
 on:
   push:
@@ -49,6 +50,20 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: CHANGELOG.md
+          sparse-checkout-cone-mode: false
+      - name: Release notes from CHANGELOG.md
+        shell: bash
+        # The "## vX.Y.Z" section for this tag; fail rather than publish empty notes.
+        run: |
+          awk -v tag="## ${GITHUB_REF_NAME}" '
+            $0 == tag { found = 1; next }
+            found && /^## / { exit }
+            found { print }
+          ' CHANGELOG.md > notes.md
+          test -s notes.md || { echo "No ${GITHUB_REF_NAME} section in CHANGELOG.md"; exit 1; }
       - uses: actions/download-artifact@v4
         with:
           path: release
@@ -56,5 +71,6 @@ jobs:
       - uses: softprops/action-gh-release@v2
         with:
           name: HauBench ${{ github.ref_name }}
+          body_path: notes.md
           generate_release_notes: true
           files: release/*

@@ -153,18 +153,21 @@ communication and delivery documentation are Vietnamese.
   Utilities, read-only Hosts, Config Files, Settings. Project list is a table
   with each project's repositories in a subtable. Only expose implemented
   navigation, no placeholder tools.
-- Releases: the Git tag vX.Y.Z is the version source. Pushing the tag runs
-  .github/workflows/release.yml, which sets package.json to the tag and
-  publishes Windows/macOS installers to a GitHub Release (exe, its blockmap,
-  latest.yml, dmg only). electron-updater installs updates on packaged
+- Releases: the Git tag vX.Y.Z is the version source. Before tagging, add a
+  "## vX.Y.Z" section to CHANGELOG.md (user-facing changes); the workflow
+  fails without it. Pushing the tag runs .github/workflows/release.yml, which
+  sets package.json to the tag and publishes Windows/macOS installers to a
+  GitHub Release (exe, its blockmap, latest.yml, dmg only) with that section
+  as the notes. Never write the literal required marker in a changelog
+  section unless the release really is required. electron-updater installs updates on packaged
   Windows; macOS (unsigned) opens the release page. Main reads GitHub Releases
   at start and every 4h; [required] in release notes forces a blocking
   dialog (update or quit). Header shows New version available; /releases
   lists versions. Automated runs (DEV_BENCH_TEST_USER_DATA) never check.
   v0.2.0 (still named DevBench) has no updater; testing the update prompt
-  needs an installed build of v0.2.1 or later plus a newer release. 1.0.0 is
-  reserved for the first polished public release; old 1.0.0/1.1.0 tags were
-  renamed to v0.2.0/v0.2.1, so installs of those must be reinstalled by hand.
+  needs an installed build of v0.2.1 or later plus a newer release. v1.0.0 is
+  the first stable release; earlier 1.0.0/1.1.0 tags were renamed to
+  v0.2.0/v0.2.1, so installs of those must be reinstalled by hand.
   The removed Processes URL redirects to Projects for old links. Tables use
   .table-scroll with a sticky opaque header and max-height min(65vh, 640px);
   nested repository tables use min(40vh, 320px) and their own sticky header.

@@ -560,7 +560,7 @@ export const vietnamese: Record<string, string> = {
   View: "Xem",
   "Current version": "Version hiện tại",
   "Check for updates": "Kiểm tra cập nhật",
-  "Download and install": "Tải và cài đặt",
+  "Install {0}": "Cài đặt {0}",
   "Open download page": "Mở trang tải về",
   "Checking for updates…": "Đang kiểm tra cập nhật…",
   "You're on the latest version.": "Bạn đang dùng version mới nhất.",

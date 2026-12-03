@@ -156,7 +156,7 @@ describe("header update notice", () => {
     expect(dialog).toHaveTextContent("HauBench 1.1.0 is required");
     fireEvent.keyDown(dialog, { key: "Escape" });
     expect(screen.getByRole("dialog")).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "Download and install" }));
+    fireEvent.click(screen.getByRole("button", { name: "Install v1.1.0" }));
     expect(api.download).toHaveBeenCalled();
     fireEvent.click(screen.getByRole("button", { name: "Quit HauBench" }));
     expect(api.quit).toHaveBeenCalled();

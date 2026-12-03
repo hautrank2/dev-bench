@@ -72,7 +72,10 @@ export const useUpdates = () => {
               onClick: () => undefined,
             }
           : status.canInstall
-            ? { label: t("Download and install"), onClick: () => void download() }
+            ? {
+                label: t("Install {0}", { 0: `v${status.latest.version}` }),
+                onClick: () => void download(),
+              }
             : {
                 label: t("Open download page"),
                 onClick: () => openRelease(status.latest?.version),

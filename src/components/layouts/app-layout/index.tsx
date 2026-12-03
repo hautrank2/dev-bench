@@ -311,15 +311,26 @@ export const AppLayout = (props: AppLayoutProps) => {
           </DropdownMenuContent>
         </DropdownMenu>
         {state.version && (
-          <p
-            title={`${t("Current version")}: ${state.version}`}
+          <div
             className={cn(
-              "layout-app-version px-3 pt-1 text-xs text-muted-foreground",
-              collapsed && "px-0 text-center",
+              "layout-app-version mt-2 flex justify-center",
+              "border-t px-2 pt-3 pb-1",
             )}
           >
-            v{state.version}
-          </p>
+            <span
+              title={`${t("Current version")}: ${state.version}`}
+              className={cn(
+                "inline-flex items-center gap-1.5 rounded-full border",
+                "bg-muted/40 px-2.5 py-1 text-xs leading-none text-muted-foreground",
+                collapsed && "border-0 bg-transparent px-0",
+              )}
+            >
+              {!collapsed && (
+                <span className="font-medium text-foreground/80">HauBench</span>
+              )}
+              <span className="font-mono tabular-nums">v{state.version}</span>
+            </span>
+          </div>
         )}
       </div>
     </nav>

@@ -15,6 +15,9 @@ Details: [product model](docs/product-model.md).
 
 ## Download
 
+Current version: **1.0.0**. What changed in each version:
+[CHANGELOG.md](CHANGELOG.md).
+
 Download **`HauBench-Setup-<version>.exe`** from the
 [latest release](https://github.com/hautrank2/hau-bench/releases/latest)
 and run it. If SmartScreen appears, click **More info → Run anyway**.
@@ -22,16 +25,19 @@ macOS and details: [download guide](docs/download.md).
 
 ## Releasing
 
-The Git tag is the version source. Pushing a `vX.Y.Z` tag runs
-`.github/workflows/release.yml`, which sets the version in `package.json` from
-the tag, builds Windows and macOS installers, and publishes a GitHub Release.
+The Git tag is the version source. Every release has a `## vX.Y.Z` section in
+[CHANGELOG.md](CHANGELOG.md) describing what changed; write it first. Pushing
+the tag runs `.github/workflows/release.yml`, which sets the version in
+`package.json` from the tag, builds Windows and macOS installers, and publishes
+a GitHub Release whose notes are that changelog section (the workflow fails if
+the section is missing). The in-app **Releases** page shows the same notes.
 
 ```powershell
-git tag v0.2.2
+git tag -a v1.0.1 -m "v1.0.1"
 ```
 
 ```powershell
-git push origin v0.2.2
+git push origin v1.0.1
 ```
 
 A release uploads the Windows installer with its `.blockmap` and
@@ -45,10 +51,11 @@ release then show a dialog that only allows updating or quitting.
 
 HauBench checks GitHub Releases a few seconds after it starts and every four
 hours. When a newer version exists, the header shows **New version
-available** and a reminder appears once per version. **Releases** in the
-sidebar lists the current version, every published version and its notes.
+available** and **Releases** in the sidebar gets a **New** tag. The Releases
+page lists the current version, every published version and its notes; the
+current version is also shown at the bottom of the sidebar.
 
-- Windows: **Download and install** downloads the update in the background;
+- Windows: **Install vX.Y.Z** downloads the update in the background;
   **Restart to update** asks to stop running projects like a normal quit,
   then installs and reopens HauBench.
 - macOS: the app is not signed, so it cannot replace itself; **Open download

@@ -16,8 +16,8 @@ That's it. You only need the `.exe`; ignore the other files on the release.
 ### Update
 
 HauBench tells you when a new version is out: the header shows **New version
-available**. Click it (or open **Releases** in the sidebar), then **Download
-and install**, and **Restart to update** when the download finishes. Your
+available**. Click it (or open **Releases** in the sidebar), then **Install
+vX.Y.Z**, and **Restart to update** when the download finishes. Your
 projects and settings are kept.
 
 Some versions are marked as required. Then HauBench shows **Update required**
