@@ -4,6 +4,10 @@ Each `## vX.Y.Z` section below becomes the notes of that GitHub Release (the
 release workflow copies it), and the in-app **Releases** page shows those
 notes. Write user-facing changes; add a new section before tagging.
 
+The 0.2.x sections are kept as history only: their tags and GitHub Releases
+were removed, so v1.0.0 is the oldest published version. Commits:
+v0.2.0 `c6eec00`, v0.2.1 `034a054`, v0.2.2 `a75f16a`, v0.2.3 `9520944`.
+
 ## v1.0.0
 
 First stable release of HauBench. Everything from the 0.2.x previews, plus:
